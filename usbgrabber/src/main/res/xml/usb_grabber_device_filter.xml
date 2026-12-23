@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Devices that open the app on USB_DEVICE_ATTACHED (SingleActivity). Android matches the class against
+     the device AND each of its interfaces, so class 14 (Video) catches every UVC device, including the
+     usual ones that report class 0xEF (Miscellaneous) at device level. Deliberately narrower than the
+     UVCAndroid library's own res/xml/device_filter.xml, whose extra class 239/subclass 2 entry also matches
+     composite devices such as USB headsets. A separate file name, so the library's filter (which its
+     USBMonitor reads) stays untouched. -->
+<resources>
+    <usb-device class="14" />
+</resources>

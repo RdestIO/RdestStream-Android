@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usb_grabber_error_no_device">No USB grabber is connected. Plug it in and try again.</string>
+    <string name="usb_grabber_error_camera_permission">The USB grabber needs the camera permission. Allow it on the Stream tab.</string>
+    <string name="usb_grabber_error_usb_permission">Access to the USB grabber was not allowed. Allow it on the Stream tab.</string>
+    <string name="usb_grabber_error_open_failed">The USB grabber did not start. Unplug it, plug it back in and try again.</string>
+    <string name="usb_grabber_error_disconnected">The USB grabber was disconnected.</string>
+</resources>

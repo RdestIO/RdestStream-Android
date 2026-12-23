@@ -1,0 +1,53 @@
+# Dependency update pull requests. Dependabot, not Renovate: it is built into GitHub and needs
+# neither an app with write access nor a token stored in this repository.
+#
+# What it does not update, by hand: the images that workflows run with `docker run` (the linters,
+# Trivy) and the Android command-line tools and build tools in docker/Dockerfile.*. A Gradle
+# wrapper update, by anyone, also changes distributionSha256Sum in
+# gradle/wrapper/gradle-wrapper.properties and the wrapper jar checksum in ci.yml, job static.
+# The file names Dockerfile.build, .lint and .test are unverified against Dependabot until its
+# first run on GitHub.
+#
+# cooldown: a new version is proposed only once it is 7 days old, so a release that is pulled or
+# found compromised within days does not reach a pull request (zizmor, audit dependabot-cooldown;
+# Dependabot's own default is 3 days). Security updates do not wait.
+#
+# Its pull requests are exempt from the DCO check (ci.yml, job dco).
+version: 2
+updates:
+  # gradle/libs.versions.toml, libraries and plugins, and the plugin of settings.gradle.kts.
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      gradle:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  # FROM lines, tag and digest together: the two JDK images of docker/Dockerfile.* and the Python
+  # image of tools/Dockerfile. The JDK majors stay: 17 is jvmToolchain(17), 21 runs Gradle; a new
+  # major is a change by hand. scripts/check-dockerfiles.sh fails a pull request that updates one
+  # Dockerfile and not the other two.
+  - package-ecosystem: docker
+    directories: [/docker, /tools]
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: eclipse-temurin
+        update-types: [version-update:semver-major]
+
+  # uses: lines, pinned by commit SHA with the version in a comment.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

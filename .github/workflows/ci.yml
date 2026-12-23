@@ -1,0 +1,144 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# The Gradle jobs run the commands of README.md, "Build, test and lint": the Dockerfiles in docker/
+# are the only build environment. Job names are the names of required checks: keep them stable.
+jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: testDebugUnitTest
+        run: docker build --progress=plain --no-cache-filter run -f docker/Dockerfile.test .
+      # From the build cache of the step above: the tests do not run again.
+      - name: Test reports
+        if: failure()
+        run: docker build --no-cache-filter report -f docker/Dockerfile.test --target report --output "type=local,dest=$RUNNER_TEMP/test-reports" .
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-reports
+          path: ${{ runner.temp }}/test-reports
+          if-no-files-found: ignore
+          retention-days: 7
+
+  lint:
+    name: Android Lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # An error that the module's lint-baseline.xml does not list fails.
+      - name: lintDebug
+        run: docker build --progress=plain --no-cache-filter run -f docker/Dockerfile.lint .
+      - name: Lint reports
+        if: failure()
+        run: docker build --no-cache-filter report -f docker/Dockerfile.lint --target report --output "type=local,dest=$RUNNER_TEMP/lint-reports" .
+      - name: Upload lint reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lint-reports
+          path: ${{ runner.temp }}/lint-reports
+          if-no-files-found: ignore
+          retention-days: 7
+
+  debug-apk:
+    name: Debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Signed with a debug key generated for this run.
+      - name: assembleDebug
+        run: docker build --progress=plain -f docker/Dockerfile.build --output "type=local,dest=$RUNNER_TEMP/apk" .
+      - name: Upload the debug APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: debug-apk
+          path: ${{ runner.temp }}/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  # The linters run from images pinned by digest; Dependabot does not update these pins.
+  static:
+    name: Static checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The SHA-256 Gradle publishes for gradle-9.6.1-wrapper.jar. A wrapper update changes the jar:
+      # take the new value from https://gradle.org/release-checksums/.
+      - name: Gradle wrapper
+        run: printf '%s  %s\n' 497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7 gradle/wrapper/gradle-wrapper.jar | sha256sum -c -
+      - name: Shared sdk stage
+        run: sh scripts/check-dockerfiles.sh
+      # The newest entry is the version the build makes, and the file is what the release
+      # workflow publishes as changelog.json.
+      - name: Version and changelog
+        run: |
+          sh scripts/check-changelog.sh
+          image=$(sed -n 's/^FROM \(python:[^ ]*\)$/\1/p' tools/Dockerfile)
+          test -n "$image"
+          docker run --rm -v "$PWD:/src:ro" -w /src "$image" python3 tools/changelog-json.py --check
+      - name: shellcheck
+        run: |
+          image=koalaman/shellcheck:v0.12.0@sha256:58f379f5dc85dd049c9795f66706745f7cf9c8638f5149f4a5b87c0d42de4149
+          docker run --rm -v "$PWD:/src:ro" -w /src "$image" -s sh scripts/*.sh docker/*.sh
+      - name: hadolint
+        run: |
+          image=hadolint/hadolint:v2.17.0@sha256:fcfb13bca1f605f3eb57d6afe57feb3451d1d4cbdfee1d3bdeeb3e7275b0f569
+          for f in docker/Dockerfile.build docker/Dockerfile.lint docker/Dockerfile.test tools/Dockerfile; do
+            echo "$f"
+            docker run --rm -i "$image" hadolint - < "$f"
+          done
+      - name: actionlint
+        run: docker run --rm -v "$PWD:/src:ro" -w /src rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color .github/workflows/*.yml
+      # Every audit of the workflows and dependabot.yml, the pedantic ones included; offline, so the
+      # audits that ask GitHub's API (impostor commits, known-vulnerable actions) do not run.
+      - name: zizmor
+        run: docker run --rm -v "$PWD:/src:ro" -w /src ghcr.io/zizmorcore/zizmor:1.33.1@sha256:ecd3ffe6158de1322e05a044ed43749bee12b1dccb7e1a7859bc6ac4b2a1c516 --offline --persona pedantic .github
+
+  dco:
+    name: DCO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      # sh is dash on Ubuntu, the shell the check runs under below.
+      - name: DCO check self-test
+        run: sh scripts/dco-check-test.sh
+      # Bots exempt from sign-off, matched on the login that opened the pull request, never on
+      # commit authors, which anyone can set.
+      - name: Signed-off-by on every commit
+        if: github.event_name == 'pull_request' && !contains(fromJSON('["dependabot[bot]"]'), github.event.pull_request.user.login)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: sh scripts/dco-check.sh "$BASE_SHA" "$HEAD_SHA"

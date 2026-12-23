@@ -1,0 +1,10 @@
+# Reviewed HIGH and CRITICAL findings in the libraries of the release APK, accepted until a fixed
+# version can be used. Only .github/workflows/security-scan.yml reads this file. It fails on every
+# finding not listed here, and on a listed one once its expired_at has passed: review it again,
+# then move the dependency or extend the date. An entry names the id, a statement of why the
+# finding does not reach the app or what limits it, and expired_at:
+#
+#   - id: CVE-YYYY-NNNNN
+#     statement: "..."
+#     expired_at: YYYY-MM-DD
+vulnerabilities: []

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webrtc_stream_mode" translatable="false">WebRTC (WHIP)</string>
+    <string name="webrtc_stream_mode_description">Low-latency WebRTC publishing</string>
+    <string name="webrtc_stream_mode_details">Publishes the screen to a media server over WebRTC/WHIP.</string>
+
+    <string name="webrtc_stream_start">Start stream</string>
+    <string name="webrtc_stream_stop">Stop stream</string>
+
+    <string name="webrtc_notification_recording_title">Recording…</string>
+    <string name="webrtc_notification_recording_content">Tap Stop to end the recording</string>
+    <string name="webrtc_notification_recording_content_no_sound">No sound. Tap Stop to end the recording</string>
+
+    <string name="webrtc_status_idle">Idle</string>
+    <string name="webrtc_status_connecting">Connecting…</string>
+    <string name="webrtc_status_live">Live</string>
+    <string name="webrtc_status_reconnecting">Reconnecting… (#%1$d)</string>
+    <string name="webrtc_status_error">Error</string>
+
+    <string name="webrtc_card_status_title">Status</string>
+    <string name="webrtc_card_server_title">Server</string>
+    <string name="webrtc_whip_url_not_configured">Not configured. Pair with a server first.</string>
+    <string name="webrtc_card_audio_title">Audio</string>
+    <string name="webrtc_enable_microphone">Stream microphone audio</string>
+
+    <string name="webrtc_error_notification_permission_required">Notification permission required</string>
+    <string name="webrtc_error_screen_capture_start_blocked">Screen capture could not be started</string>
+    <string name="webrtc_error_projection_acquire_rejected">Screen capture permission was rejected</string>
+    <string name="webrtc_error_audio_permission_required">Microphone permission required</string>
+    <string name="webrtc_error_audio_start_blocked">Microphone capture could not be started</string>
+    <string name="webrtc_error_whip_config_missing">WHIP server is not configured</string>
+    <string name="webrtc_error_whip_failed">Could not connect to the WHIP server</string>
+    <string name="webrtc_error_connection_failed">WebRTC connection failed</string>
+    <string name="webrtc_error_unspecified">An error occurred</string>
+
+    <string name="webrtc_error_retry">Retry</string>
+    <string name="webrtc_error_allow_microphone">Allow microphone</string>
+    <string name="webrtc_error_open_notification_settings">Open settings</string>
+</resources>

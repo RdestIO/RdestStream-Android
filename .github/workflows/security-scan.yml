@@ -1,0 +1,39 @@
+name: Security scan
+
+# Known vulnerabilities that appear without a change to this repository, in the libraries the
+# release APK ships. Trivy, the scanner of RdestStream-Server: it reads Gradle lock files, and the
+# lockfiles target of docker/Dockerfile.build writes one from what Gradle resolves for
+# releaseRuntimeClasspath of :app, transitive dependencies and the other modules' included.
+# Not scanned: Gradle plugins, test and lint dependencies (none of them ship in the APK).
+on:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-scan
+  cancel-in-progress: false
+
+env:
+  TRIVY_IMAGE: aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+
+jobs:
+  # Fails on every HIGH or CRITICAL finding, with a fix or without, that .trivyignore.yaml does not
+  # list, or lists past its expired_at: the failed run is how a new finding reaches a maintainer.
+  dependencies:
+    name: APK dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Resolve releaseRuntimeClasspath
+        run: docker build --progress=plain -f docker/Dockerfile.build --target lockfiles --output "type=local,dest=$RUNNER_TEMP/locks" .
+      - name: trivy
+        run: >-
+          docker run --rm -v "$RUNNER_TEMP/locks:/in:ro" -v "$PWD/.trivyignore.yaml:/ignore.yaml:ro" "$TRIVY_IMAGE"
+          fs /in --scanners vuln --severity HIGH,CRITICAL --ignorefile /ignore.yaml --exit-code 1 --no-progress

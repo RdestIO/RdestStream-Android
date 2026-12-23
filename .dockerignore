@@ -1,0 +1,25 @@
+.git
+.github
+.gradle
+.idea
+.kotlin
+.claude
+.superpowers
+out
+out-test
+out-lint
+out-locks
+out-lint-baseline
+build
+*/build
+local.properties
+*.jks
+*.keystore
+*.p12
+keystore.properties
+# Not read by the Gradle build: a change to them must not invalidate its cached layers.
+**/*.md
+LICENSE
+scripts
+tools
+.trivyignore.yaml

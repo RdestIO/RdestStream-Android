@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only non-sensitive app preferences are backed up. pairing_settings (device
+     token) and RTSP_settings / WEBRTC_settings (publish credentials) must
+     never leave the device: a restored backup on another device would carry
+     working credentials for this stream. -->
+<full-backup-content>
+    <include
+        domain="file"
+        path="./datastore/app_settings.preferences_pb" />
+</full-backup-content>

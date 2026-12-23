@@ -1,0 +1,139 @@
+name: Release APK
+
+# A tag v<versionName> on a commit of main publishes the release APK of that commit, its SHA-256 and
+# changelog.json as a GitHub release. README.md, "Release", lists the secrets, the variable and the
+# repository settings this workflow relies on.
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release APK
+    # Who may run this job and read the signing secrets and the certificate variable (required
+    # reviewer and the tag-only deployment rule of the release environment), who may push v* tags
+    # (tag ruleset) and whether published assets can be replaced (release immutability) are
+    # repository settings; this file cannot express them.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: release
+    permissions:
+      contents: write # gh release create
+    steps:
+      # Full history: the next step needs origin/main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Tag is on main
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+            echo "::error::the commit of $TAG is not on main"
+            exit 1
+          fi
+      - name: Tag matches versionName
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          sh scripts/check-changelog.sh
+          name=$(sed -n 's/^ *versionName = "\([^"]*\)"$/\1/p' app/build.gradle.kts)
+          if [ "$TAG" != "v$name" ]; then
+            echo "::error::tag $TAG does not match versionName $name in app/build.gradle.kts"
+            exit 1
+          fi
+      # RELEASE_CERT_SHA256 is a variable of the release environment (only admins can change it); the
+      # build fails unless the APK's certificate has this SHA-256 (docker/check-release-apk.sh).
+      - name: Expected certificate
+        env:
+          RELEASE_CERT_SHA256: ${{ vars.RELEASE_CERT_SHA256 }}
+        run: |
+          hex=$(printf '%s' "$RELEASE_CERT_SHA256" | tr -d ':' | tr 'A-F' 'a-f')
+          case $hex in
+            *[!0-9a-f]* | '') ok=no ;;
+            *) if [ ${#hex} -eq 64 ]; then ok=yes; else ok=no; fi ;;
+          esac
+          if [ "$ok" != yes ]; then
+            echo "::error::the variable RELEASE_CERT_SHA256 of the release environment is not a certificate SHA-256: after removing colons it has ${#hex} characters, expected 64 hex digits (the value after 'SHA256: ' in keytool -list -v)"
+            exit 1
+          fi
+      # A published release is never replaced: a new APK needs a new version.
+      - name: No release for this tag yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "::error::a release for $TAG exists; it is not overwritten"
+            exit 1
+          fi
+      - name: Keystore
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          umask 077
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          test -s "$RUNNER_TEMP/release.jks"
+      # The command of scripts/release-rehearsal.sh. The keystore and passwords reach the build as
+      # BuildKit secrets: no image layer or build log holds them. docker/check-release-apk.sh,
+      # run inside, fails unless the APK verifies, has the expected certificate, is
+      # pl.rdest.screenstream and is not debuggable.
+      - name: assembleRelease
+        env:
+          RELEASE_CERT_SHA256: ${{ vars.RELEASE_CERT_SHA256 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          docker build --progress=plain --no-cache-filter release-build,release -f docker/Dockerfile.build --target release \
+            --build-arg "RELEASE_CERT_SHA256=$RELEASE_CERT_SHA256" \
+            --secret "id=release_keystore,src=$RUNNER_TEMP/release.jks" \
+            --secret id=release_keystore_password,env=RELEASE_KEYSTORE_PASSWORD \
+            --secret id=release_key_alias,env=RELEASE_KEY_ALIAS \
+            --secret id=release_key_password,env=RELEASE_KEY_PASSWORD \
+            --output "type=local,dest=$RUNNER_TEMP/out" .
+      - name: Remove the keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+      - name: Release files
+        run: |
+          image=$(sed -n 's/^FROM \(python:[^ ]*\)$/\1/p' tools/Dockerfile)
+          test -n "$image"
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/src:ro" -v "$RUNNER_TEMP/out/release:/out" -w /src "$image" \
+            python3 tools/changelog-json.py -o /out/changelog.json
+          cd "$RUNNER_TEMP/out/release"
+          sha256sum rdeststream.apk > rdeststream.apk.sha256
+          {
+            echo '### Signing certificate'
+            echo '```'
+            grep -E 'Signer.*: certificate (DN|SHA-256 digest):' rdeststream.apk.certificate.txt
+            echo '```'
+            echo '### rdeststream.apk'
+            echo '```'
+            cat rdeststream.apk.sha256
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      # The notes are this version's CHANGELOG.md entry.
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=${TAG#v}
+          awk -v v="$version" '
+            index($0, "## " v " (") == 1 { on = 1; next }
+            on && /^## / { exit }
+            on && !/^### / { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md"
+          out="$RUNNER_TEMP/out/release"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "RdestStream $version" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            "$out/rdeststream.apk" "$out/rdeststream.apk.sha256" "$out/changelog.json"

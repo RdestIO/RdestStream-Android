@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.2.1" type="baseline" client="gradle" dependencies="false" name="AGP (9.2.1)" variant="all" version="9.2.1">
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26, or core library desugaring (current min is 24): `java.time.format.DateTimeFormatter#ofPattern`"
+        errorLine1="    private val STAMP = DateTimeFormatter.ofPattern(&quot;uuuuMMddHHmmss&quot;).withResolverStyle(ResolverStyle.STRICT)"
+        errorLine2="                                          ~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/recording/RecordingFile.kt"
+            line="16"
+            column="43"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26, or core library desugaring (current min is 24): `java.time.format.DateTimeFormatter#withResolverStyle`"
+        errorLine1="    private val STAMP = DateTimeFormatter.ofPattern(&quot;uuuuMMddHHmmss&quot;).withResolverStyle(ResolverStyle.STRICT)"
+        errorLine2="                                                                      ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/recording/RecordingFile.kt"
+            line="16"
+            column="71"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 26, or core library desugaring (current min is 24): `java.time.format.ResolverStyle#STRICT`"
+        errorLine1="    private val STAMP = DateTimeFormatter.ofPattern(&quot;uuuuMMddHHmmss&quot;).withResolverStyle(ResolverStyle.STRICT)"
+        errorLine2="                                                                                        ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/recording/RecordingFile.kt"
+            line="16"
+            column="89"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26, or core library desugaring (current min is 24): `java.time.LocalDateTime#parse`"
+        errorLine1="            LocalDateTime.parse(match.groupValues[1] + match.groupValues[2], STAMP)"
+        errorLine2="                          ~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/recording/RecordingFile.kt"
+            line="25"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Exception requires API level 26, or core library desugaring (current min is 24): `java.time.DateTimeException`"
+        errorLine1="        } catch (_: DateTimeException) {"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/recording/RecordingFile.kt"
+            line="26"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26, or core library desugaring (current min is 24): `java.time.ZonedDateTime#of`"
+        errorLine1="    public fun startTime(name: String, zone: ZoneId): ZonedDateTime? = parse(name)?.let { ZonedDateTime.of(it, zone) }"
+        errorLine2="                                                                                                        ~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/recording/RecordingFile.kt"
+            line="32"
+            column="105"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="            retriever.setDataSource(context, Uri.parse(fileUri))"
+        errorLine2="                                             ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/recording/RecordingFolder.kt"
+            line="159"
+            column="46"/>
+    </issue>
+
+</issues>

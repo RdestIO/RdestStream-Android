@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Release (and every build type without its own copy): no cleartext, system CAs only.
+  The debug source set replaces this file. Ktor's CIO engine does not consult this policy
+  for cleartext; the trust anchors apply to it through the platform's default trust manager.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

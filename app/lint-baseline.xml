@@ -1,0 +1,642 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.2.1" type="baseline" client="gradle" dependencies="false" name="AGP (9.2.1)" variant="all" version="9.2.1">
+
+    <issue
+        id="EmptySuperCall"
+        message="No need to call `super.onCleared`; the super method is defined to be empty"
+        errorLine1="        super.onCleared()"
+        errorLine2="              ~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/pairing/PairingViewModel.kt"
+            line="103"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 26 (current min is 24): `android.provider.Settings#ACTION_MANAGE_UNKNOWN_APP_SOURCES`"
+        errorLine1="            val intent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, &quot;package:${context.packageName}&quot;.toUri())"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/update/AppUpdateController.kt"
+            line="425"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 26 (current min is 24): `COLOR_IDLE`"
+        errorLine1="        OverlayBubbleState.IDLE -> OverlayView.COLOR_IDLE"
+        errorLine2="                                               ~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="130"
+            column="48"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 26 (current min is 24): `COLOR_CONNECTING`"
+        errorLine1="        OverlayBubbleState.CONNECTING -> OverlayView.COLOR_CONNECTING"
+        errorLine2="                                                     ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="133"
+            column="54"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 26 (current min is 24): `COLOR_ACTIVE`"
+        errorLine1="        OverlayBubbleState.ACTIVE -> OverlayView.COLOR_ACTIVE"
+        errorLine2="                                                 ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="134"
+            column="50"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 26 (current min is 24): `COLOR_ACTIVE`"
+        errorLine1="        if (currentMicState == StreamingModule.MicState.ON) OverlayView.COLOR_ACTIVE else OverlayView.COLOR_IDLE"
+        errorLine2="                                                                        ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="141"
+            column="73"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 26 (current min is 24): `COLOR_IDLE`"
+        errorLine1="        if (currentMicState == StreamingModule.MicState.ON) OverlayView.COLOR_ACTIVE else OverlayView.COLOR_IDLE"
+        errorLine2="                                                                                                      ~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="141"
+            column="103"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 26 (current min is 24): `Companion`"
+        errorLine1="        OverlayBubbleState.IDLE -> OverlayView.COLOR_IDLE"
+        errorLine2="                                   ~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="130"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 26 (current min is 24): `Companion`"
+        errorLine1="        OverlayBubbleState.CONNECTING -> OverlayView.COLOR_CONNECTING"
+        errorLine2="                                         ~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="133"
+            column="42"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 26 (current min is 24): `Companion`"
+        errorLine1="        OverlayBubbleState.ACTIVE -> OverlayView.COLOR_ACTIVE"
+        errorLine2="                                     ~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="134"
+            column="38"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 26 (current min is 24): `Companion`"
+        errorLine1="        if (currentMicState == StreamingModule.MicState.ON) OverlayView.COLOR_ACTIVE else OverlayView.COLOR_IDLE"
+        errorLine2="                                                            ~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="141"
+            column="61"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 26 (current min is 24): `Companion`"
+        errorLine1="        if (currentMicState == StreamingModule.MicState.ON) OverlayView.COLOR_ACTIVE else OverlayView.COLOR_IDLE"
+        errorLine2="                                                                                          ~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="141"
+            column="91"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `setAppearance$app`"
+        errorLine1="                    overlayView?.setAppearance(fillColor = bubbleFillColor(), iconRes = R.drawable.stream_24px)"
+        errorLine2="                                 ~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="265"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `setDotVisible$app`"
+        errorLine1="                    overlayView?.setDotVisible(streamDotVisible())"
+        errorLine2="                                 ~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="266"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `setDotVisible$app`"
+        errorLine1="                overlayView?.setDotVisible(streamDotVisible())"
+        errorLine2="                             ~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="275"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `setAppearance$app`"
+        errorLine1="                    view.setAppearance(fillColor = micFillColor(), iconRes = micIconRes())"
+        errorLine2="                         ~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="287"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `DismissTargetView`"
+        errorLine1="        val target = DismissTargetView(this)"
+        errorLine2="                     ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="598"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 26 (current min is 24): `getWindowLayoutParams$app`"
+        errorLine1="        runCatching { windowManager?.addView(target, target.windowLayoutParams) }"
+        errorLine2="                                                            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="599"
+            column="61"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `updateForBubble$app`"
+        errorLine1="        dismissTargetView?.updateForBubble(centerX, centerY)"
+        errorLine2="                           ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="606"
+            column="28"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `updateForBubble$app`"
+        errorLine1="        val over = dismissTargetView?.updateForBubble(centerX, centerY) == true"
+        errorLine2="                                      ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayService.kt"
+            line="612"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `onScreenChanged$app`"
+        errorLine1="        windowView?.let { view -> view.post { view.onScreenChanged() } }"
+        errorLine2="                                                   ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/PreviewWindowService.kt"
+            line="195"
+            column="52"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `setInitialCorner$app`"
+        errorLine1="                fullScreenOpen.collect { open -> if (windowCorner.fullScreenOpen(open)) windowView?.setInitialCorner(windowCorner.corner) }"
+        errorLine2="                                                                                                    ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/viewer/StreamPreviewService.kt"
+            line="211"
+            column="101"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `onScreenChanged$app`"
+        errorLine1="        windowView?.let { view -> view.post { view.onScreenChanged() } }"
+        errorLine2="                                                   ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/viewer/StreamPreviewService.kt"
+            line="242"
+            column="52"/>
+    </issue>
+
+    <issue
+        id="AndroidGradlePluginVersion"
+        message="A newer version of Gradle than 9.6.1 is available: 9.9.4"
+        errorLine1="distributionUrl=https\://services.gradle.org/distributions/gradle-9.6.1-bin.zip"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="../gradle/wrapper/gradle-wrapper.properties"
+            line="3"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="AndroidGradlePluginVersion"
+        message="A newer version of com.android.application than 9.2.1 is available: 9.5.3"
+        errorLine1="agp = &quot;9.2.1&quot;"
+        errorLine2="      ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="2"
+            column="7"/>
+    </issue>
+
+    <issue
+        id="AndroidGradlePluginVersion"
+        message="A newer version of com.android.library than 9.2.1 is available: 9.5.3"
+        errorLine1="agp = &quot;9.2.1&quot;"
+        errorLine2="      ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="2"
+            column="7"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.core:core-ktx than 1.19.0 is available: 1.20.0"
+        errorLine1="androidx-core-ktx = &quot;1.19.0&quot;"
+        errorLine2="                    ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="11"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.annotation:annotation than 1.10.0 is available: 1.11.0"
+        errorLine1="androidx-annotation = &quot;1.10.0&quot;"
+        errorLine2="                      ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="12"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.activity:activity-compose than 1.13.0 is available: 1.13.1"
+        errorLine1="androidx-activity-compose = &quot;1.13.0&quot;"
+        errorLine2="                            ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="14"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.fragment:fragment-ktx than 1.8.9 is available: 1.9.2"
+        errorLine1="androidx-fragment = &quot;1.8.9&quot;"
+        errorLine2="                    ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="15"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.appcompat:appcompat than 1.7.1 is available: 1.8.0"
+        errorLine1="androidx-appcompat = &quot;1.7.1&quot;"
+        errorLine2="                     ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="16"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.11.0 is available: 2.11.1"
+        errorLine1="androidx-lifecycle = &quot;2.11.0&quot;"
+        errorLine2="                     ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="17"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.11.0 is available: 2.11.1"
+        errorLine1="androidx-lifecycle = &quot;2.11.0&quot;"
+        errorLine2="                     ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="17"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.datastore:datastore-preferences than 1.2.1 is available: 1.3.0"
+        errorLine1="androidx-datastore-preferences = &quot;1.2.1&quot;"
+        errorLine2="                                 ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="19"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.compose:compose-bom than 2026.06.01 is available: 2026.12.00"
+        errorLine1="compose-bom = &quot;2026.06.01&quot;"
+        errorLine2="              ~~~~~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="23"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of org.jetbrains.kotlin.plugin.compose than 2.4.0 is available: 2.5.0"
+        errorLine1="kotlin = &quot;2.4.0&quot;"
+        errorLine2="         ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="3"
+            column="10"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of org.jetbrains.kotlin.plugin.parcelize than 2.4.0 is available: 2.5.0"
+        errorLine1="kotlin = &quot;2.4.0&quot;"
+        errorLine2="         ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="3"
+            column="10"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of org.jetbrains.kotlin.plugin.serialization than 2.4.0 is available: 2.5.0"
+        errorLine1="kotlin = &quot;2.4.0&quot;"
+        errorLine2="         ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="3"
+            column="10"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of org.jetbrains.kotlinx:kotlinx-serialization-json than 1.9.0 is available: 1.13.0"
+        errorLine1="kotlinx-serialization = &quot;1.9.0&quot;"
+        errorLine2="                        ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="9"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of io.ktor:ktor-client-cio than 3.5.1 is available: 3.6.3"
+        errorLine1="ktor = &quot;3.5.1&quot;"
+        errorLine2="       ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="28"
+            column="8"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of io.ktor:ktor-client-content-negotiation than 3.5.1 is available: 3.6.3"
+        errorLine1="ktor = &quot;3.5.1&quot;"
+        errorLine2="       ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="28"
+            column="8"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of io.ktor:ktor-client-core than 3.5.1 is available: 3.6.3"
+        errorLine1="ktor = &quot;3.5.1&quot;"
+        errorLine2="       ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="28"
+            column="8"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of io.ktor:ktor-network than 3.5.1 is available: 3.6.3"
+        errorLine1="ktor = &quot;3.5.1&quot;"
+        errorLine2="       ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="28"
+            column="8"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of io.ktor:ktor-network-tls than 3.5.1 is available: 3.6.3"
+        errorLine1="ktor = &quot;3.5.1&quot;"
+        errorLine2="       ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="28"
+            column="8"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of io.ktor:ktor-serialization-kotlinx-json than 3.5.1 is available: 3.6.3"
+        errorLine1="ktor = &quot;3.5.1&quot;"
+        errorLine2="       ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="28"
+            column="8"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current"
+        errorLine1="                                .setPrompt(context.getString(R.string.app_pairing_scan_prompt))"
+        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/pairing/PairingScreen.kt"
+            line="144"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="AcceptsUserCertificates"
+        message="The Network Security Configuration allows the use of user certificates in the release version of your app"
+        errorLine1="            &lt;certificates src=&quot;user&quot; />"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/debug/res/xml/network_security_config.xml"
+            line="12"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="InsecureBaseConfiguration"
+        message="Insecure Base Configuration"
+        errorLine1="    &lt;base-config cleartextTrafficPermitted=&quot;true&quot;>"
+        errorLine2="                                            ~~~~">
+        <location
+            file="src/debug/res/xml/network_security_config.xml"
+            line="9"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.github` appears to be unused"
+        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/github.xml"
+            line="1"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.license_24px` appears to be unused"
+        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/license_24px.xml"
+            line="1"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.receipt_long_24px` appears to be unused"
+        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/receipt_long_24px.xml"
+            line="1"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.star_rate_24px` appears to be unused"
+        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/star_rate_24px.xml"
+            line="1"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UsableSpace"
+        message="Consider also using `StorageManager#getAllocatableBytes` and `allocateBytes` which will consider clearable cached data"
+        errorLine1="        val usable = dir.usableSpace"
+        errorLine2="                         ~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/update/AppUpdateController.kt"
+            line="845"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="    val packageIntent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse(&quot;package:$packageName&quot;))"
+        errorLine2="                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/OverlayPermission.kt"
+            line="13"
+            column="75"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="    val uri = runCatching { Uri.parse(contents.trim()) }.getOrNull() ?: return null"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/pairing/PairingScreen.kt"
+            line="254"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="    runCatching { Uri.parse(serverBaseUrl).host }.getOrNull() ?: serverBaseUrl"
+        errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/pairing/PairingScreen.kt"
+            line="266"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="    CustomTabsIntent.Builder().setShowTitle(true).build().launchUrl(context, Uri.parse(url))"
+        errorLine2="                                                                             ~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/ui/tabs/preview/PreviewTabContent.kt"
+            line="546"
+            column="78"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="Custom view ``ImageView`` has `setOnTouchListener` called on it but does not override `performClick`"
+        errorLine1="        resizeHandle.setOnTouchListener(::onResizeHandleTouch)"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/overlay/FloatingWindowFrame.kt"
+            line="162"
+            column="9"/>
+    </issue>
+
+</issues>

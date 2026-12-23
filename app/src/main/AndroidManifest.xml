@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- The floating window with the USB grabber's picture (PreviewWindowService) holds the grabber, an external USB
+         device, open while the app is in the background: a connectedDevice service, like the streaming services that
+         declare this too. Android 14+ also wants one of the type's prerequisites, which the merged manifest meets for
+         all of them (CHANGE_WIFI_MULTICAST_STATE, from :rtsp). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- The stream preview (StreamPreviewService) plays on while the app is in the background: a mediaPlayback service. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- The recording upload's foreground work: WorkManager's SystemForegroundService, declared below with type dataSync. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Boot autostart: protectionLevel "normal", so it is granted at install time and the user is never
+         prompted. It buys exactly one thing - the BOOT_COMPLETED broadcast that lets
+         info.dvkr.screenstream.boot.BootCompletedReceiver put the floating button back on screen. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- In-app update: the APK is downloaded inside the app and handed to the SYSTEM package installer
+         (the app never installs anything itself). On API >= 26 the user must additionally grant
+         "install unknown apps" for this package; AppUpdateController checks
+         PackageManager.canRequestPackageInstalls() and sends them to that settings screen when missing. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- USB grabber video source (:usbgrabber, com.herohan:UVCAndroid). Android hands a USB video-class device
+         only to an app holding CAMERA - without it the USB permission is denied with no dialog. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Merged in by UVCAndroid for its own photo/video saving, which this app never uses. RECORD_AUDIO, which
+         it merges too, stays: the streaming modules declare it for the microphone. tools:ignore because lint
+         reads these removal markers as requests for the permissions (ScopedStorage). -->
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage"
+        tools:node="remove" />
+    <!-- Neither is needed to run the app: the grabber is optional. CAMERA alone would imply a required camera,
+         and UVCAndroid declares usb.host without "required", which reads as required. -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false"
+        tools:replace="android:required" />
+    <uses-feature
+        android:name="android.hardware.usb.host"
+        android:required="false"
+        tools:replace="android:required" />
+
+    <!-- Package visibility (API 30+): queryIntentActivities only ever returns activities this app can
+         SEE, and without a declaration here the system package installer is not one of them - so the
+         pinning in AppUpdateController.launchInstaller could never resolve an installer and every
+         install fell back to the implicit intent. This makes exactly the handlers of "view an APK"
+         visible, nothing else; the implicit fallback stays for devices that still name none. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <!-- The scheme is load-bearing: our install intent carries a content:// URI AND a type, and
+                 data matching follows intent-filter rules, so a mimeType-only entry never matches such
+                 an intent and the query would still come back empty. -->
+            <data android:scheme="content" android:mimeType="application/vnd.android.package-archive" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".ScreenStreamApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:localeConfig="@xml/locales_config"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:resizeableActivity="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ScreenStream.Starting"
+        tools:targetApi="34">
+
+        <!-- singleTop: the system starts this activity with FLAG_ACTIVITY_NEW_TASK when a USB grabber is plugged
+             in (the USB_DEVICE_ATTACHED filter below). With the default launch mode that stacked a second
+             SingleActivity on top of a running one; now the one on top of the app's task gets it through
+             onNewIntent, where consumeAutoStartStreamExtra ignores it (no auto-start extra) - the same thing the
+             floating button gets with its NEW_TASK|SINGLE_TOP flags. Not singleTask: that would also finish
+             whatever sits above this activity (the QR scanner, the system installer of an update, the unknown-
+             sources settings screen) on every launcher-icon, notification, tile or bubble launch. -->
+        <activity
+            android:name="info.dvkr.screenstream.SingleActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <layout
+                android:minWidth="320dp"
+                android:minHeight="320dp" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Plugging in a UVC grabber offers to open the app. Accepting that system dialog also grants the
+                 USB permission for the device (CAMERA is still needed on top, see above). -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/usb_grabber_device_filter" />
+        </activity>
+
+        <!-- The browser's return from logging in or out: <applicationId>:/auth/callback/<server host>?… and
+             <applicationId>:/auth/logout. The scheme is the package name, so builds with and without the .dev suffix on one phone do
+             not take each other's returns. These addresses have no host, and without one Android ignores the path attributes, so the
+             paths are matched as prefixes of the scheme-specific part (everything after "scheme:", query included). AuthSession takes
+             a login return only on the redirect URI of its pending login. -->
+        <activity
+            android:name="info.dvkr.screenstream.auth.AuthRedirectActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="${applicationId}" />
+                <data android:sspPrefix="/auth/callback/" />
+                <data android:sspPrefix="/auth/logout" />
+            </intent-filter>
+        </activity>
+
+        <!-- The QR scanner used during pairing. It is a subclass of the zxing-android-embedded
+             CaptureActivity for one reason: the library declares its own copy with
+             screenOrientation="sensorLandscape", so the camera came up sideways on a phone held
+             upright and no runtime option could undo it. Declared here WITHOUT screenOrientation, so
+             it follows the device exactly like SingleActivity does - rotating with auto-rotate on,
+             staying put when the user has locked the screen. Everything else (theme, task and input
+             flags) matches the library's declaration; only the orientation differs. -->
+        <activity
+            android:name="info.dvkr.screenstream.pairing.PairingQrScanActivity"
+            android:clearTaskOnLaunch="true"
+            android:exported="false"
+            android:stateNotNeeded="true"
+            android:theme="@style/zxing_CaptureTheme"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <service
+            android:name="info.dvkr.screenstream.tile.TileActionService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_24dp"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name="info.dvkr.screenstream.overlay.OverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="floating-stream-control" />
+        </service>
+
+        <!-- The floating window: the USB grabber's picture over other apps. Separate from OverlayService,
+             which is the floating button alone and keeps its specialUse subtype: the window has its own lifetime (no
+             setting, no pairing, never started at boot) and its own type, connectedDevice. Never started from the
+             background: only the app in the foreground shows it. -->
+        <service
+            android:name="info.dvkr.screenstream.overlay.PreviewWindowService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <!-- The stream preview goes on after the user switches to another app, like a media player: type mediaPlayback, its own
+             notification. Started only by a tap on a stream in the app, never at boot or by itself. -->
+        <service
+            android:name="info.dvkr.screenstream.viewer.StreamPreviewService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- Starts the floating button (OverlayService, a specialUse FGS) after a reboot or an in-app
+             update, with no UI and no streaming - see BootCompletedReceiver for why it must stay that way.
+
+             exported="false": only the system sends these two broadcasts, and a non-exported receiver
+             still gets them (androidx.work's RescheduleReceiver is declared the same way).
+
+             Deliberately NOT registered for LOCKED_BOOT_COMPLETED: the settings live in DataStore, which
+             is not direct-boot aware, so before the user unlocks there is nothing to read and the
+             credential-encrypted files are not even accessible. directBootAware stays false for the same
+             reason. -->
+        <receiver
+            android:name="info.dvkr.screenstream.boot.BootCompletedReceiver"
+            android:directBootAware="false"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- "Stop recording" in the recording notification (RecordingNotifier). -->
+        <receiver
+            android:name="info.dvkr.screenstream.localrecording.RecordingStopReceiver"
+            android:exported="false" />
+
+        <!-- "Cancel" in the upload progress notification (UploadNotifier): the paired stream's whole queue. -->
+        <receiver
+            android:name="info.dvkr.screenstream.upload.UploadCancelReceiver"
+            android:exported="false" />
+
+        <!-- Hands the downloaded APK to the system package installer as a content:// URI. The authority
+             carries ${applicationId}, so the debug build (.dev suffix) gets its own; code derives it from
+             the runtime package name (AppUpdateController.fileProviderAuthority), never a literal. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_provider_paths" />
+        </provider>
+
+        <!-- WorkManager (recording upload) is initialized on demand through ScreenStreamApp, a Configuration.Provider,
+             instead of by its startup initializer: a content provider runs before Application.onCreate, so WorkManager could
+             create a worker before Koin is started. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
+        <!-- The recording upload goes on in the background as foreground work of type dataSync: WorkManager's own service
+             runs it (RecordingUploadWorker through setForeground), so the type is added to that service's declaration.
+             Android 12+ may refuse the start from the background; the upload then goes on as ordinary background work. -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="dataSync"
+            tools:node="merge" />
+
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+    </application>
+</manifest>

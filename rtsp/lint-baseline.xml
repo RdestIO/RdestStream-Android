@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.2.1" type="baseline" client="gradle" dependencies="false" name="AGP (9.2.1)" variant="all" version="9.2.1">
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 24): `MixAudioSource`"
+        errorLine1="                        MixAudioSource(audioParams, audioSource, requireNotNull(mediaProjection), dispatcher, onAudioSourceFrame, onAudioCaptureError)"
+        errorLine2="                        ~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/rtsp/internal/audio/AudioEncoder.kt"
+            line="76"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 24): `InternalAudioSource`"
+        errorLine1="                        InternalAudioSource(audioParams, requireNotNull(mediaProjection), dispatcher, onAudioSourceFrame, onAudioCaptureError)"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/rtsp/internal/audio/AudioEncoder.kt"
+            line="82"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 24): `setMute$rtsp`"
+        errorLine1="            is InternalAudioSource -> (audioSource as InternalAudioSource).setMute(deviceMute)"
+        errorLine2="                                                                           ~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/rtsp/internal/audio/AudioEncoder.kt"
+            line="248"
+            column="76"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 24): `setMute$rtsp`"
+        errorLine1="            is MixAudioSource -> (audioSource as MixAudioSource).setMute(micMute, deviceMute)"
+        errorLine2="                                                                 ~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/rtsp/internal/audio/AudioEncoder.kt"
+            line="249"
+            column="66"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 29 (current min is 24): `setVolume`"
+        errorLine1="            is InternalAudioSource -> (audioSource as InternalAudioSource).volume = deviceVolume"
+        errorLine2="                                                                           ~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/rtsp/internal/audio/AudioEncoder.kt"
+            line="257"
+            column="76"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 24): `setVolume$rtsp`"
+        errorLine1="            is MixAudioSource -> (audioSource as MixAudioSource).setVolume(micVolume, deviceVolume)"
+        errorLine2="                                                                 ~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/rtsp/internal/audio/AudioEncoder.kt"
+            line="258"
+            column="66"/>
+    </issue>
+
+    <issue
+        id="FlowOperatorInvokedInComposition"
+        message="Flow operator functions should not be invoked within composition"
+        errorLine1="            rtspStateFlow = _rtspStateFlow.asStateFlow(),"
+        errorLine2="                                           ~~~~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/rtsp/RtspStreamingModule.kt"
+            line="147"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="ModifierParameter"
+        message="Modifier parameter should be the first optional parameter"
+        errorLine1="    modifier: Modifier = Modifier"
+        errorLine2="    ~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/rtsp/ui/main/media/EncoderItem.kt"
+            line="33"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;frames&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;rtsp_video_frame_rate&quot;>Frame rate: %1$d frames/sec&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="55"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;Kbit&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;rtsp_video_bitrate_kbit&quot;>%d Kbit&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="58"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="UnnecessaryArrayInit"
+        message="This initialization lambda (`{ 0x00 }`) is unnecessary and is less efficient"
+        errorLine1="            val startCode = ByteArray(startCodeSize) { 0x00 }"
+        errorLine2="                                                     ~~~~~~~~">
+        <location
+            file="src/main/java/info/dvkr/screenstream/rtsp/internal/rtsp/packets/H264Packet.kt"
+            line="284"
+            column="54"/>
+    </issue>
+
+</issues>

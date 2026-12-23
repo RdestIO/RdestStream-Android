@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usb_grabber_error_no_device">Grabber USB nie jest podłączony. Podłącz go i spróbuj ponownie.</string>
+    <string name="usb_grabber_error_camera_permission">Grabber USB wymaga uprawnienia do aparatu. Zezwól na nie na karcie Transmisja.</string>
+    <string name="usb_grabber_error_usb_permission">Nie zezwolono na dostęp do grabbera USB. Zezwól na niego na karcie Transmisja.</string>
+    <string name="usb_grabber_error_open_failed">Grabber USB nie uruchomił się. Odłącz go, podłącz ponownie i spróbuj jeszcze raz.</string>
+    <string name="usb_grabber_error_disconnected">Grabber USB został odłączony.</string>
+</resources>

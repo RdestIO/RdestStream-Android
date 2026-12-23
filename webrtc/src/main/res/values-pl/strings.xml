@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webrtc_stream_mode_description">Publikowanie WebRTC z niskim opóźnieniem</string>
+    <string name="webrtc_stream_mode_details">Transmituje ekran do serwera mediów przez WebRTC/WHIP.</string>
+
+    <string name="webrtc_stream_start">Rozpocznij transmisję</string>
+    <string name="webrtc_stream_stop">Zatrzymaj transmisję</string>
+
+    <string name="webrtc_notification_recording_title">Nagrywanie…</string>
+    <string name="webrtc_notification_recording_content">Dotknij Stop, aby zakończyć nagrywanie</string>
+    <string name="webrtc_notification_recording_content_no_sound">Bez dźwięku. Dotknij Stop, aby zakończyć nagrywanie</string>
+
+    <string name="webrtc_status_idle">Bezczynny</string>
+    <string name="webrtc_status_connecting">Łączenie…</string>
+    <string name="webrtc_status_live">Na żywo</string>
+    <string name="webrtc_status_reconnecting">Ponowne łączenie… (#%1$d)</string>
+    <string name="webrtc_status_error">Błąd</string>
+
+    <string name="webrtc_card_status_title">Status</string>
+    <string name="webrtc_card_server_title">Serwer</string>
+    <string name="webrtc_whip_url_not_configured">Nie skonfigurowano. Najpierw sparuj z serwerem.</string>
+    <string name="webrtc_card_audio_title">Dźwięk</string>
+    <string name="webrtc_enable_microphone">Transmituj dźwięk z mikrofonu</string>
+
+    <string name="webrtc_error_notification_permission_required">Wymagane uprawnienie do powiadomień</string>
+    <string name="webrtc_error_screen_capture_start_blocked">Nie udało się uruchomić przechwytywania ekranu</string>
+    <string name="webrtc_error_projection_acquire_rejected">Odrzucono uprawnienie do przechwytywania ekranu</string>
+    <string name="webrtc_error_audio_permission_required">Wymagane uprawnienie do mikrofonu</string>
+    <string name="webrtc_error_audio_start_blocked">Nie udało się uruchomić przechwytywania dźwięku z mikrofonu</string>
+    <string name="webrtc_error_whip_config_missing">Serwer WHIP nie jest skonfigurowany</string>
+    <string name="webrtc_error_whip_failed">Nie udało się połączyć z serwerem WHIP</string>
+    <string name="webrtc_error_connection_failed">Połączenie WebRTC nie powiodło się</string>
+    <string name="webrtc_error_unspecified">Wystąpił błąd</string>
+
+    <string name="webrtc_error_retry">Ponów</string>
+    <string name="webrtc_error_allow_microphone">Zezwól na mikrofon</string>
+    <string name="webrtc_error_open_notification_settings">Otwórz ustawienia</string>
+</resources>

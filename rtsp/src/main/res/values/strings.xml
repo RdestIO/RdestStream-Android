@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rtsp_error_recover">Recover</string>
+    <string name="rtsp_error_open_settings">Open settings</string>
+    <string name="rtsp_error_start_screen_sharing">Start screen sharing</string>
+    <string name="rtsp_error_start_with_audio">Start with audio</string>
+    <string name="rtsp_error_allow_microphone">Allow microphone</string>
+    <string name="rtsp_error_local_network_permission_required">Local network access is required to publish to a server on your local network.</string>
+
+    <string name="rtsp_stream_mode">RTSP mode · RTSP</string>
+    <string name="rtsp_stream_mode_description">RTSPS publishing</string>
+    <string name="rtsp_stream_mode_details">Publishes the screen to a media server over RTSPS, with video and audio codec settings.</string>
+
+    <string name="rtsp_stream_status">Stream status</string>
+
+    <string name="rtsp_client_parameters">Client settings</string>
+
+    <string name="rtsp_stream_start">Start stream</string>
+    <string name="rtsp_stream_stop">Stop stream</string>
+
+    <string name="rtsp_error_notification_permission_required">This app needs notifications enabled to start the streaming service.\nEnable notifications in app settings.</string>
+    <string name="rtsp_error_screen_capture_start_blocked">Android blocked screen sharing startup. Keep RdestStream open and start again.</string>
+    <string name="rtsp_error_projection_acquire_rejected">Screen capture permission is no longer valid. Start screen sharing again.</string>
+    <string name="rtsp_error_audio_permission_required">Microphone permission is required to start streaming with audio.</string>
+    <string name="rtsp_error_audio_start_blocked">Android blocked audio sharing startup. Keep RdestStream open and start with audio again.</string>
+    <string name="rtsp_error_ip_address_not_found">No address found. Check the connection or adjust Server settings (Interface filter, Address filter).</string>
+    <string name="rtsp_error_unspecified">Something went wrong.</string>
+
+    <string name="rtsp_server_address">RTSP server address</string>
+
+    <string name="rtsp_connection_connected">Server connected</string>
+    <string name="rtsp_connection_connecting">Connecting to server…</string>
+    <string name="rtsp_connection_reconnecting">Reconnecting to server… (#%1$d)</string>
+    <string name="rtsp_connection_disconnected">Server disconnected</string>
+    <string name="rtsp_connection_error">Connection error</string>
+
+    <string name="rtsp_label_ipv4_lan">IPv4 LAN</string>
+    <string name="rtsp_label_ipv6_ula">IPv6 ULA</string>
+    <string name="rtsp_label_public_ipv4">Public IPv4</string>
+    <string name="rtsp_label_public_ipv6">Public IPv6</string>
+    <string name="rtsp_label_loopback">Loopback</string>
+    <string name="rtsp_label_interface" translatable="false">%1$s (%2$s)</string>
+
+    <string name="rtsp_video_parameters">Video settings</string>
+    <string name="rtsp_video_encoder">Video encoder:</string>
+    <string name="rtsp_video_encoder_auto">Auto</string>
+    <string name="rtsp_encoder_hardware" translatable="false">HW</string>
+    <string name="rtsp_encoder_cbr" translatable="false">CBR</string>
+    <string name="rtsp_video_resize_image">Resize image: %1$.2f%%</string>
+    <string name="rtsp_video_resize_image_10" translatable="false">10%</string>
+    <string name="rtsp_video_resize_image_100" translatable="false">100%</string>
+    <string name="rtsp_video_screen_size">Screen size: %1$dx%2$d</string>
+    <string name="rtsp_video_video_size">Video size: %1$dx%2$d</string>
+    <string name="rtsp_video_source_usb_grabber">Source: USB grabber, streamed at its own resolution</string>
+    <string name="rtsp_video_frame_rate">Frame rate: %1$d frames/sec</string>
+    <string name="rtsp_video_bitrate">Video bitrate: %1$s/sec</string>
+    <string name="rtsp_video_bitrate_mbit" translatable="false">%.2f Mbit</string>
+    <string name="rtsp_video_bitrate_kbit" translatable="false">%d Kbit</string>
+
+    <string name="rtsp_audio_parameters">Audio settings</string>
+    <string name="rtsp_audio_mic">Microphone</string>
+    <string name="rtsp_audio_mic_mute">Mute microphone</string>
+    <string name="rtsp_audio_device">Internal audio</string>
+    <string name="rtsp_audio_device_mute">Mute internal audio</string>
+    <string name="rtsp_audio_encoder">Audio encoder:</string>
+    <string name="rtsp_audio_encoder_auto">Auto</string>
+    <string name="rtsp_audio_bitrate">Audio bitrate: %1$s/sec</string>
+    <string name="rtsp_audio_permission_title">Allow audio recording</string>
+    <string name="rtsp_audio_permission_message">Audio recording permission is required to stream audio.\n\nWithout it, the stream will have no audio.</string>
+    <string name="rtsp_audio_permission_open_settings">Open settings</string>
+    <string name="rtsp_audio_permission_message_settings">Enable microphone permission in app settings to stream audio.\n\nWithout it, the stream will have no audio.</string>
+    <string name="rtsp_audio_capture_issue_detected">Audio capture issue detected</string>
+
+    <string name="rtsp_connection_access_denied">Access denied</string>
+    <string name="rtsp_connection_encryption_required">This server requires encryption</string>
+    <string name="rtsp_no_rtsps_address">RTSPS is not available. To publish over WebRTC, turn on Debug options in Settings and choose WebRTC (WHIP).</string>
+    <string name="rtsp_address_unreadable">The saved RTSPS address cannot be read on this device right now.</string>
+    <string name="rtsp_connection_no_credentials">Specify username and password</string>
+    <string name="rtsp_connection_invalid_credentials">Username or password is invalid</string>
+
+    <string name="rtsp_close">Close</string>
+    <string name="rtsp_pref_protocol">RTSP protocol</string>
+    <string name="rtsp_pref_protocol_summary">Select transport for RTP packets</string>
+    <string name="rtsp_pref_protocol_rtsps">RTSPS sends the media over TCP, inside the encrypted connection</string>
+    <string name="rtsp_pref_interface_filter_wifi">Wi-Fi</string>
+    <string name="rtsp_pref_interface_filter_mobile">Mobile</string>
+    <string name="rtsp_pref_interface_filter_ethernet">Ethernet</string>
+    <string name="rtsp_pref_interface_filter_vpn">VPN</string>
+    <string name="rtsp_pref_interface_filter_unknown">unknown</string>
+    <string name="rtsp_notification_recording_title">Recording…</string>
+    <string name="rtsp_notification_recording_content">Tap Stop to end the recording</string>
+    <string name="rtsp_notification_recording_content_no_sound">No sound. Tap Stop to end the recording</string>
+</resources>

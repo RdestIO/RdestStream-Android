@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug builds only; replaces the release copy in src/main. Trusts user-installed CAs, so a
+  development stack whose RTSPS certificate comes from a private CA works once that CA is
+  installed on the device, and permits cleartext for plain rtsp:// and http:// development
+  servers.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

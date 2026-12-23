@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only non-sensitive app preferences are backed up / transferred. Secrets
+     (device token in pairing_settings, publish credentials in RTSP_settings /
+     WEBRTC_settings) stay on this device only. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include
+            domain="file"
+            path="./datastore/app_settings.preferences_pb" />
+    </cloud-backup>
+    <device-transfer>
+        <include
+            domain="file"
+            path="./datastore/app_settings.preferences_pb" />
+    </device-transfer>
+</data-extraction-rules>

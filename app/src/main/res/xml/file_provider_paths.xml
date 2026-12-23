@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exposes ONLY cacheDir/updates/ - the directory the in-app updater streams the downloaded APK into.
+     Nothing else of the app's storage is reachable through this provider: the grant handed to the
+     system package installer is a single content:// URI under this path, read-only, for one file. -->
+<paths>
+    <cache-path
+        name="updates"
+        path="updates/" />
+</paths>

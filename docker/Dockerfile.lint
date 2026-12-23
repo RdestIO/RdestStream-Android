@@ -1,0 +1,88 @@
+# syntax=docker/dockerfile:1.29.0@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+# check=skip=FromPlatformFlagConstDisallowed
+
+# Android Lint of every module (lintDebug), in Docker. Each module has a lint-baseline.xml:
+# findings listed there pass, any other error fails. The default target fails on such an error,
+# after printing Gradle's output:
+#   docker build --no-cache-filter run -f docker/Dockerfile.lint .
+# Without --no-cache-filter run, BuildKit replays the result of an earlier run of the same tree,
+# a failed one included.
+# The reports of the last run of this tree, without linting again -> out-lint/<module>/:
+#   docker build --no-cache-filter report -f docker/Dockerfile.lint --target report --output type=local,dest=out-lint .
+# Without --no-cache-filter report, an earlier export of the same tree comes back instead.
+# The baseline target, at the end of this file, rewrites the baselines.
+#
+# The sdk stage is the same text as in docker/Dockerfile.build.
+
+# linux/amd64: AGP ships AAPT2 for Linux as an x86_64 binary only. On arm64 hosts Docker runs
+# these stages under emulation. The check directive of line 2 allows the constant platform.
+# jdk17 supplies the JDK of jvmToolchain(17); Gradle itself runs on the JDK 21 of the sdk stage.
+# hadolint ignore=DL3029
+FROM --platform=linux/amd64 eclipse-temurin:17.0.21.1_2-jdk-resolute@sha256:7737c8b6d29a94aaf7ae446eb5cb778a6ed324b6214415571c7e61d5b9b3e785 AS jdk17
+
+# hadolint ignore=DL3029
+FROM --platform=linux/amd64 eclipse-temurin:21.0.13.1_2-jdk-resolute@sha256:bafa85c7fec16609937ed516e7d9218ff5b9a1f09eb8d61fb58be9ecbcf37b67 AS sdk
+
+# Gradle's toolchain detection finds JDKs in /usr/lib/jvm. Every ./gradlew below turns
+# auto-download off (a -D option; GRADLE_OPTS does not reach it): a JDK missing here fails the
+# build instead of being fetched unpinned.
+COPY --from=jdk17 /opt/java/openjdk /usr/lib/jvm/temurin-17-jdk
+
+ARG CMDLINE_TOOLS_ZIP=commandlinetools-linux-13114758_latest.zip
+ARG CMDLINE_TOOLS_SHA256=7ec965280a073311c339e571cd5de778b9975026cfcbe79f2b1cdcb1e15317ee
+ARG BUILD_TOOLS=37.0.0
+ENV ANDROID_HOME=/opt/android-sdk
+ENV BUILD_TOOLS=$BUILD_TOOLS
+ENV PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
+
+# The command-line tools archive is checked against its SHA-256 and unpacked with the JDK's jar
+# tool, which keeps no file modes. sdkmanager verifies the packages it downloads.
+WORKDIR $ANDROID_HOME/cmdline-tools
+RUN curl -fsSL -o /tmp/cmdline-tools.zip "https://dl.google.com/android/repository/$CMDLINE_TOOLS_ZIP" \
+    && printf '%s  %s\n' "$CMDLINE_TOOLS_SHA256" /tmp/cmdline-tools.zip > /tmp/cmdline-tools.sha256 \
+    && sha256sum -c /tmp/cmdline-tools.sha256 \
+    && jar xf /tmp/cmdline-tools.zip \
+    && mv cmdline-tools latest \
+    && chmod +x latest/bin/* \
+    && rm /tmp/cmdline-tools.zip /tmp/cmdline-tools.sha256
+
+# API 37 is published as "platforms;android-37.0". yes ends on SIGPIPE, so this pipe runs
+# without pipefail.
+# hadolint ignore=DL4006
+RUN yes | sdkmanager --licenses > /dev/null \
+    && sdkmanager "platforms;android-37.0" "build-tools;$BUILD_TOOLS" > /dev/null
+
+WORKDIR /src
+COPY . .
+
+FROM sdk AS run
+# Exit status and reports are kept, not acted on, so that the report target exports them after
+# a failed run as well.
+RUN --mount=type=cache,id=rdeststream-gradle-amd64,target=/root/.gradle \
+    ./gradlew --no-daemon -Dorg.gradle.java.installations.auto-download=false --continue lintDebug > /tmp/console.txt 2>&1; \
+    echo $? > /tmp/exit-code; \
+    mkdir -p /out \
+    && mv /tmp/console.txt /tmp/exit-code /out/ \
+    && for m in app common recording rtsp usbgrabber webrtc whep; do \
+        mkdir -p "/out/$m"; \
+        if [ -d "$m/build/reports" ]; then cp -R "$m/build/reports/." "/out/$m/"; fi; \
+    done
+
+FROM scratch AS report
+COPY --from=run /out/ /
+
+# Each module's lint-baseline.xml rewritten from today's findings -> out-lint-baseline/<module>/:
+#   docker build -f docker/Dockerfile.lint --target baseline --output type=local,dest=out-lint-baseline .
+# Copy the files over the modules' own; a baseline that grows needs a maintainer's approval.
+FROM sdk AS baseline-run
+RUN --mount=type=cache,id=rdeststream-gradle-amd64,target=/root/.gradle \
+    ./gradlew --no-daemon -Dorg.gradle.java.installations.auto-download=false updateLintBaseline \
+    && for m in app common recording rtsp usbgrabber webrtc whep; do \
+        mkdir -p "/out/$m" && cp "$m/lint-baseline.xml" "/out/$m/"; \
+    done
+
+FROM scratch AS baseline
+COPY --from=baseline-run /out/ /
+
+FROM run AS check
+RUN cat /out/console.txt; exit "$(cat /out/exit-code)"

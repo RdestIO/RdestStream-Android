@@ -1,0 +1,119 @@
+# syntax=docker/dockerfile:1.29.0@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+# check=skip=FromPlatformFlagConstDisallowed
+
+# APKs, built in Docker; no Android SDK or Gradle on the host.
+#
+# Debug APK (default target) -> out/debug/app-debug.apk, package pl.rdest.screenstream.dev:
+#   docker build -f docker/Dockerfile.build --output type=local,dest=out .
+#
+# Release APK -> out/release/rdeststream.apk and rdeststream.apk.certificate.txt, package
+# pl.rdest.screenstream. The key comes in as four BuildKit secrets; a build without them fails
+# (app/build.gradle.kts, checkReleaseSigning), and so does an APK whose certificate SHA-256
+# differs from RELEASE_CERT_SHA256 (hex, colons and case ignored). The stages release-build and
+# release are never taken from the cache (see there):
+#   docker build --no-cache-filter release-build,release -f docker/Dockerfile.build --target release \
+#     --build-arg RELEASE_CERT_SHA256=<certificate SHA-256> \
+#     --secret id=release_keystore,src=/path/to/release.jks \
+#     --secret id=release_keystore_password,env=RELEASE_KEYSTORE_PASSWORD \
+#     --secret id=release_key_alias,env=RELEASE_KEY_ALIAS \
+#     --secret id=release_key_password,env=RELEASE_KEY_PASSWORD \
+#     --output type=local,dest=out .
+# scripts/release-rehearsal.sh runs that command with a throwaway key.
+#
+# Resolved dependency versions for the vulnerability scan -> out-locks/app/gradle.lockfile:
+#   docker build -f docker/Dockerfile.build --target lockfiles --output type=local,dest=out-locks .
+#
+# The sdk stage is the same text in Dockerfile.build, Dockerfile.lint and Dockerfile.test, so
+# BuildKit builds it once for all three (scripts/check-dockerfiles.sh). The JDK images are pinned
+# by tag and digest; Dependabot bumps both within their major version.
+
+# linux/amd64: AGP ships AAPT2 for Linux as an x86_64 binary only. On arm64 hosts Docker runs
+# these stages under emulation. The check directive of line 2 allows the constant platform.
+# jdk17 supplies the JDK of jvmToolchain(17); Gradle itself runs on the JDK 21 of the sdk stage.
+# hadolint ignore=DL3029
+FROM --platform=linux/amd64 eclipse-temurin:17.0.21.1_2-jdk-resolute@sha256:7737c8b6d29a94aaf7ae446eb5cb778a6ed324b6214415571c7e61d5b9b3e785 AS jdk17
+
+# hadolint ignore=DL3029
+FROM --platform=linux/amd64 eclipse-temurin:21.0.13.1_2-jdk-resolute@sha256:bafa85c7fec16609937ed516e7d9218ff5b9a1f09eb8d61fb58be9ecbcf37b67 AS sdk
+
+# Gradle's toolchain detection finds JDKs in /usr/lib/jvm. Every ./gradlew below turns
+# auto-download off (a -D option; GRADLE_OPTS does not reach it): a JDK missing here fails the
+# build instead of being fetched unpinned.
+COPY --from=jdk17 /opt/java/openjdk /usr/lib/jvm/temurin-17-jdk
+
+ARG CMDLINE_TOOLS_ZIP=commandlinetools-linux-13114758_latest.zip
+ARG CMDLINE_TOOLS_SHA256=7ec965280a073311c339e571cd5de778b9975026cfcbe79f2b1cdcb1e15317ee
+ARG BUILD_TOOLS=37.0.0
+ENV ANDROID_HOME=/opt/android-sdk
+ENV BUILD_TOOLS=$BUILD_TOOLS
+ENV PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
+
+# The command-line tools archive is checked against its SHA-256 and unpacked with the JDK's jar
+# tool, which keeps no file modes. sdkmanager verifies the packages it downloads.
+WORKDIR $ANDROID_HOME/cmdline-tools
+RUN curl -fsSL -o /tmp/cmdline-tools.zip "https://dl.google.com/android/repository/$CMDLINE_TOOLS_ZIP" \
+    && printf '%s  %s\n' "$CMDLINE_TOOLS_SHA256" /tmp/cmdline-tools.zip > /tmp/cmdline-tools.sha256 \
+    && sha256sum -c /tmp/cmdline-tools.sha256 \
+    && jar xf /tmp/cmdline-tools.zip \
+    && mv cmdline-tools latest \
+    && chmod +x latest/bin/* \
+    && rm /tmp/cmdline-tools.zip /tmp/cmdline-tools.sha256
+
+# API 37 is published as "platforms;android-37.0". yes ends on SIGPIPE, so this pipe runs
+# without pipefail.
+# hadolint ignore=DL4006
+RUN yes | sdkmanager --licenses > /dev/null \
+    && sdkmanager "platforms;android-37.0" "build-tools;$BUILD_TOOLS" > /dev/null
+
+WORKDIR /src
+COPY . .
+
+FROM sdk AS debug-build
+# /root/.android keeps AGP's debug keystore between builds on this machine, so a new debug APK
+# installs over the previous one.
+RUN --mount=type=cache,id=rdeststream-gradle-amd64,target=/root/.gradle \
+    --mount=type=cache,id=rdeststream-android-user-amd64,target=/root/.android \
+    ./gradlew --no-daemon -Dorg.gradle.java.installations.auto-download=false :app:assembleDebug
+
+# The secrets are mounted for this RUN only. The configuration cache is off and the build
+# directories are deleted in the same RUN, so no layer keeps a password or signing data.
+# BuildKit keeps secret contents out of its cache key: every release build passes
+# --no-cache-filter release-build,release, or a cached APK signed with an earlier key comes
+# back. release is in the filter too: from the cache, its copy can carry an earlier build's APK
+# instead of the one this build just checked.
+FROM sdk AS release-build
+ENV RELEASE_KEYSTORE=/run/secrets/release_keystore
+# The SHA-256 of the release certificate; docker/check-release-apk.sh fails on any other signer.
+ARG RELEASE_CERT_SHA256
+RUN --mount=type=cache,id=rdeststream-gradle-amd64,target=/root/.gradle \
+    --mount=type=secret,id=release_keystore \
+    --mount=type=secret,id=release_keystore_password,env=RELEASE_KEYSTORE_PASSWORD \
+    --mount=type=secret,id=release_key_alias,env=RELEASE_KEY_ALIAS \
+    --mount=type=secret,id=release_key_password,env=RELEASE_KEY_PASSWORD \
+    if [ -z "$RELEASE_CERT_SHA256" ]; then echo "--build-arg RELEASE_CERT_SHA256 is not set" >&2; exit 1; fi; \
+    ./gradlew --no-daemon -Dorg.gradle.java.installations.auto-download=false --no-configuration-cache :app:assembleRelease \
+    && mkdir -p /out \
+    && cp app/build/outputs/apk/release/app-release.apk /out/rdeststream.apk \
+    && sh docker/check-release-apk.sh /out/rdeststream.apk "$RELEASE_CERT_SHA256" > /out/rdeststream.apk.certificate.txt; \
+    status=$?; \
+    cat /out/rdeststream.apk.certificate.txt 2>/dev/null; \
+    rm -rf /src/.gradle /src/build /src/*/build; \
+    exit $status
+
+FROM scratch AS release
+COPY --from=release-build /out/ /release/
+
+# The resolved versions of what the release APK ships (releaseRuntimeClasspath of :app, every
+# module's dependencies included), as app/gradle.lockfile for .github/workflows/security-scan.yml.
+FROM sdk AS lockfiles-run
+RUN --mount=type=cache,id=rdeststream-gradle-amd64,target=/root/.gradle \
+    ./gradlew --no-daemon -Dorg.gradle.java.installations.auto-download=false --no-configuration-cache --init-script docker/write-locks.init.gradle.kts \
+    :app:dependencies --configuration releaseRuntimeClasspath --write-locks > /dev/null \
+    && mkdir -p /out/app \
+    && cp app/gradle.lockfile /out/app/
+
+FROM scratch AS lockfiles
+COPY --from=lockfiles-run /out/ /
+
+FROM scratch AS debug
+COPY --from=debug-build /src/app/build/outputs/apk/debug/ /debug/
