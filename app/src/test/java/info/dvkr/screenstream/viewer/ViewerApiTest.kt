@@ -120,7 +120,7 @@ class ViewerApiTest {
     }
 
     @Test fun aDeadServerIsANetworkError() {
-        server.close()
+        server.resetConnections()
         assertFailsWith<ViewerApiError.Network> { runBlocking { api.config(server.baseUrl) } }
         assertFailsWith<ViewerApiError.Network> { runBlocking { api.streams(server.baseUrl, "t") } }
         assertFailsWith<ViewerApiError.Network> { runBlocking { api.playback(server.baseUrl, "t", id) } }
@@ -158,7 +158,7 @@ class ViewerApiTest {
             failures += assertFailsWith<ViewerApiError.Unauthorized> { runBlocking { api.streams(server.baseUrl, "TOKEN-SECRET") } }
             answer = { json(500, """{"error":"TOKEN-SECRET"}""") }
             failures += assertFailsWith<ViewerApiError.Unexpected> { runBlocking { api.playback(server.baseUrl, "TOKEN-SECRET", id) } }
-            server.close()
+            server.resetConnections()
             failures += assertFailsWith<ViewerApiError.Network> { runBlocking { api.playback(server.baseUrl, "TOKEN-SECRET", id) } }
         }
         val texts = lines + failures.map { it.stackTraceToString() }

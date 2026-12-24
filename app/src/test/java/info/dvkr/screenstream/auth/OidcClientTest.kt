@@ -208,7 +208,7 @@ class OidcClientTest {
             token = { json(status, """{"error":"temporarily_unavailable"}""") }
             assertFailsWith<OidcError.Unavailable>("$status") { runBlocking { client.refresh(e, "app", "R1") } }
         }
-        server.close()
+        server.resetConnections()
         assertNotNull(assertFailsWith<OidcError.Unavailable> { runBlocking { client.refresh(e, "app", "R1") } }.cause)
         assertFailsWith<OidcError.Unavailable> { runBlocking { client.discover(base) } }
     }
@@ -230,7 +230,7 @@ class OidcClientTest {
         assertEquals("/oauth/v2/revoke", server.requests.single().target); assertNull(server.requests.single().headers["authorization"])
         revocation = { json(500, "{}") }
         runBlocking { client.revoke(e, "app", "R1") }
-        server.close()
+        server.resetConnections()
         runBlocking { client.revoke(e, "app", "R1") }
         runBlocking { client.revoke(e.copy(revocationEndpoint = null), "app", "R1") }
     }
@@ -268,7 +268,7 @@ class OidcClientTest {
             .forEach { answer -> userinfo = { answer }; assertNull(runBlocking { client.userName(e, "ACCESS-1") }, answer.body.decodeToString()) }
         val asked = server.requests.size
         assertNull(runBlocking { client.userName(e.copy(userinfoEndpoint = null), "ACCESS-1") }); assertEquals(asked, server.requests.size)
-        server.close()
+        server.resetConnections()
         assertNull(runBlocking { client.userName(e, "ACCESS-1") })
     }
 
@@ -294,7 +294,7 @@ class OidcClientTest {
             failures += assertFailsWith<OidcError.Rejected> { runBlocking { client.refresh(e, "app", "REFRESH-SECRET") } }
             revocation = { json(500, """{"error":"REFRESH-SECRET"}""") }
             runBlocking { client.revoke(e, "app", "REFRESH-SECRET") }
-            server.close()
+            server.resetConnections()
             failures += assertFailsWith<OidcError.Unavailable> { runBlocking { client.exchangeCode(e, "app", "CODE-SECRET", "VERIFIER-SECRET", uri) } }
             runBlocking { client.revoke(e, "app", "REFRESH-SECRET") }
         }

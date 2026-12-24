@@ -17,6 +17,7 @@ android {
 
     namespace = "info.dvkr.screenstream.common"
     compileSdk = rootProject.extra["compileSdkVersion"] as Int
+    compileSdkMinor = rootProject.extra["compileSdkMinorVersion"] as Int
     buildToolsVersion = rootProject.extra["buildToolsVersion"] as String
 
     defaultConfig {

@@ -254,7 +254,7 @@ class AuthSessionTest {
     }
 
     @Test fun anUnreachableServerFailsTheStart() = runBlocking {
-        server.close()
+        server.resetConnections()
         assertIs<ViewerApiError.Network>(assertIs<BeginLogin.Failed>(session.beginLogin(base)).error); assertEquals(StoredAuth(), stored())
     }
 
@@ -523,7 +523,7 @@ class AuthSessionTest {
             refreshAnswer = { answer }
             assertFailsWith<ViewerApiError.Network>("${answer.status}") { callWithAFailingFirstToken() }
         }
-        server.close()
+        server.resetConnections()
         assertFailsWith<ViewerApiError.Network> { callWithAFailingFirstToken() }
         assertEquals(AuthState.LoggedIn(base, "jan"), session.state.value); assertEquals("R1", stored().session?.refreshToken)
     }

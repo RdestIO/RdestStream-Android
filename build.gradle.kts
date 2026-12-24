@@ -9,5 +9,7 @@ plugins {
 extra.set("minSdkVersion", 24)
 extra.set("targetSdkVersion", 37)
 extra.set("compileSdkVersion", 37)
+// compileSdk 37.1 (platforms;android-37.1 in docker/Dockerfile.*): the AARs of Compose BOM 2026.12.00 require it.
+extra.set("compileSdkMinorVersion", 1)
 extra.set("buildToolsVersion", "37.0.0")
 extra.set("ndkVersion", "29.0.14206865")

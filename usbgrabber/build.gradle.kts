@@ -15,6 +15,7 @@ android {
 
     namespace = "info.dvkr.screenstream.usbgrabber"
     compileSdk = rootProject.extra["compileSdkVersion"] as Int
+    compileSdkMinor = rootProject.extra["compileSdkMinorVersion"] as Int
     buildToolsVersion = rootProject.extra["buildToolsVersion"] as String
     ndkVersion = rootProject.extra["ndkVersion"] as String
 

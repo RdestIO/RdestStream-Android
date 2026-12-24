@@ -61,12 +61,14 @@ class WhepHttpSignalingTest {
     private fun refused(status: Int, body: String, headers: List<Pair<String, String>> = emptyList()) =
         TestResponse(status, body.encodeToByteArray(), headers = headers)
 
-    private fun deadAddress(): String = ServerSocket(0, 1, InetAddress.getLoopbackAddress()).use { "http://127.0.0.1:${it.localPort}/s-1/whep" }
+    private val downServer = TestHttpServer().apply { resetConnections() }
+    private fun deadAddress(): String = "${downServer.baseUrl}/s-1/whep"
 
     @BeforeTest fun setUp() = TestLogger.ensureInitialized()
 
     @AfterTest fun tearDown() {
         server.close()
+        downServer.close()
         clients.close()
     }
 
@@ -239,7 +241,7 @@ class WhepHttpSignalingTest {
 
         val s = signaling()
         s.exchange(offer)
-        server.close()
+        server.resetConnections()
         s.close()
     }
 

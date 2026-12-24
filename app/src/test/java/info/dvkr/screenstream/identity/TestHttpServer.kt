@@ -31,6 +31,10 @@ internal class TestResponse(
 /**
  * HTTP/1.1 on [bind], one request per connection; a body is read by its `Content-Length`, up to 1 MiB. With [tls] (a key store with the
  * key entry `server`, as [TestCertificates] makes it) it serves HTTPS, TLS 1.2, as Ktor's CIO engine speaks it.
+ *
+ * A server that is down is [resetConnections], not [close]: after [close] the port is free for any socket of the machine, and a
+ * connection that arrives before the accept thread has woken up is still accepted and answered (the JDK closes the listening socket only
+ * when that thread leaves `accept`).
  */
 internal class TestHttpServer(
     tls: KeyStore? = null,
@@ -45,6 +49,7 @@ internal class TestHttpServer(
         (context.serverSocketFactory.createServerSocket(0, 50, bind) as SSLServerSocket).apply { enabledProtocols = arrayOf("TLSv1.2") }
     }
     private val recorded = CopyOnWriteArrayList<RecordedRequest>()
+    @Volatile private var resetting = false
 
     val port: Int = serverSocket.localPort
 
@@ -60,9 +65,17 @@ internal class TestHttpServer(
         thread(isDaemon = true, name = "TestHttpServer") {
             while (!serverSocket.isClosed) {
                 val socket = runCatching { serverSocket.accept() }.getOrNull() ?: break
-                runCatching { socket.use { serve(it) } }
+                runCatching { socket.use { if (resetting) it.setSoLinger(true, 0) else serve(it) } }
             }
         }
+    }
+
+    /**
+     * From now on every connection is reset as soon as it is accepted (SO_LINGER 0, so the close sends an RST), nothing read or recorded;
+     * the port stays taken.
+     */
+    fun resetConnections() {
+        resetting = true
     }
 
     private fun serve(socket: Socket) {

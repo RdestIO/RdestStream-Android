@@ -15,6 +15,7 @@ android {
 
     namespace = "info.dvkr.screenstream.recording"
     compileSdk = rootProject.extra["compileSdkVersion"] as Int
+    compileSdkMinor = rootProject.extra["compileSdkMinorVersion"] as Int
     buildToolsVersion = rootProject.extra["buildToolsVersion"] as String
 
     defaultConfig {

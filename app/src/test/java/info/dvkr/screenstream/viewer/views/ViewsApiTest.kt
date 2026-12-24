@@ -299,8 +299,11 @@ class ViewsApiTest {
         assertFailsWith<ViewerApiError.Network> { rawThumbnail("Content-Length: 1000", jpeg).getOrThrow() }
     }
 
-    // ktor-http-cio's decodeChunked ends a body at a chunk boundary as complete when the connection closes, so the picture's own end
-    // marker tells it was cut there.
+    // Without a length, only the picture's own end marker tells that the connection closed inside it.
+    @Test fun aThumbnailCutShortWithoutALengthIsANetworkError() {
+        assertFailsWith<ViewerApiError.Network> { rawThumbnail("Cache-Control: no-store", jpeg.copyOf(jpeg.size - 3)).getOrThrow() }
+    }
+
     @Test fun aChunkedThumbnailCutBetweenChunksIsANetworkError() {
         assertFailsWith<ViewerApiError.Network> { rawThumbnail("Transfer-Encoding: chunked", chunk(jpeg.copyOf(jpeg.size - 3))).getOrThrow() }
     }
@@ -310,8 +313,13 @@ class ViewsApiTest {
         assertFailsWith<ViewerApiError.Network> { rawThumbnail("Transfer-Encoding: chunked", head + jpeg).getOrThrow() }
     }
 
-    @Test fun aWholeChunkedThumbnailIsKeptWithoutTheLastChunk() =
-        assertContentEquals(jpeg, rawThumbnail("Transfer-Encoding: chunked", chunk(jpeg)).getOrThrow())
+    @Test fun aWholeChunkedThumbnailIsKept() =
+        assertContentEquals(jpeg, rawThumbnail("Transfer-Encoding: chunked", chunk(jpeg) + lastChunk).getOrThrow())
+
+    // ktor-http-cio 3.6 ends a chunked body without its zero-length last chunk with an EOFException, the whole picture included.
+    @Test fun aWholeChunkedThumbnailWithoutTheLastChunkIsANetworkError() {
+        assertFailsWith<ViewerApiError.Network> { rawThumbnail("Transfer-Encoding: chunked", chunk(jpeg)).getOrThrow() }
+    }
 
     @Test fun aThumbnailWithoutItsEndMarkerIsCutShort() {
         listOf(jpeg.copyOf(jpeg.size - 1), ByteArray(0), "<html>ok</html>".encodeToByteArray()).forEach { body ->
@@ -322,6 +330,8 @@ class ViewsApiTest {
 
     private fun chunk(bytes: ByteArray): ByteArray =
         "${bytes.size.toString(16)}\r\n".toByteArray(Charsets.ISO_8859_1) + bytes + "\r\n".toByteArray(Charsets.ISO_8859_1)
+
+    private val lastChunk = "0\r\n\r\n".toByteArray(Charsets.ISO_8859_1)
 
     /** The thumbnail of an answer with [framing] and [body] as written, the connection then closed. */
     private fun rawThumbnail(framing: String, body: ByteArray): Result<ByteArray?> =
@@ -398,7 +408,7 @@ class ViewsApiTest {
     }
 
     @Test fun aDeadServerIsANetworkError() {
-        server.close()
+        server.resetConnections()
         calls.forEach { (name, _, call) -> assertFailsWith<ViewerApiError.Network>(name) { runBlocking { call(server.baseUrl, "t") } } }
     }
 
@@ -411,7 +421,7 @@ class ViewsApiTest {
             calls.forEach { (name, _, call) -> failures += assertFailsWith<ViewerApiError>(name) { runBlocking { call(server.baseUrl, "TOKEN-SECRET") } } }
             answer = { picture(jpeg + ByteArray(1024 * 1024)) }
             failures += assertFailsWith<ViewerApiError.Unexpected> { runBlocking { api.thumbnail(server.baseUrl, "TOKEN-SECRET", "s1") } }
-            server.close()
+            server.resetConnections()
             calls.forEach { (name, _, call) -> failures += assertFailsWith<ViewerApiError.Network>(name) { runBlocking { call(server.baseUrl, "TOKEN-SECRET") } } }
         }
         val texts = lines + failures.map { it.stackTraceToString() }

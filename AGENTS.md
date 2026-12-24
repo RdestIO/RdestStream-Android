@@ -64,7 +64,10 @@ Tests are JVM unit tests (`kotlin-test-junit`) in `<module>/src/test`;
 there are no instrumented tests. Behaviour that lives in Compose code or
 resources is pinned by contract tests that read the source or resource
 text (`*ContractTest.kt`, `*StringsTest.kt`); a change to such code updates
-its contract test in the same change.
+its contract test in the same change. A test of a server that is down keeps
+a socket it owns: `TestHttpServer.resetConnections()` (app), never a request
+to a port it has closed, which another socket may take and which may still
+be answered right after `close()`.
 
 ## Physical devices and real servers
 

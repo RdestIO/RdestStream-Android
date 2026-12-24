@@ -191,7 +191,7 @@ internal class ViewerApi(
         }
         if (status in 200..299) {
             val picture = bytes ?: throw ViewerApiError.Unexpected(status, "")
-            // The engine closes a chunked body cut between two chunks as a whole one; only the picture's end shows the cut.
+            // A body that the connection's close ends has no length to check; only the picture's end shows a cut.
             if (!picture.endsLikeAJpeg()) throw ViewerApiError.Network(EOFException("the picture has no JPEG end marker"))
             return picture
         }
