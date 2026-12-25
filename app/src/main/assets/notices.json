@@ -1496,8 +1496,8 @@
       "licence": "Apache-2.0",
       "texts": [
         {
-          "title": "LICENSE",
-          "id": "cfc7749b96f63bd3"
+          "title": "LICENSE.txt",
+          "id": "809fa1ed21450f59"
         }
       ]
     },
@@ -1507,8 +1507,8 @@
       "licence": "Apache-2.0",
       "texts": [
         {
-          "title": "LICENSE",
-          "id": "cfc7749b96f63bd3"
+          "title": "LICENSE.txt",
+          "id": "809fa1ed21450f59"
         }
       ]
     },
@@ -1942,13 +1942,13 @@
       ]
     },
     {
-      "name": "androidx.tracing:tracing",
+      "name": "androidx.tracing:tracing-android",
       "kind": "maven",
       "licence": "Apache-2.0",
       "texts": [
         {
-          "title": "LICENSE",
-          "id": "cfc7749b96f63bd3"
+          "title": "LICENSE.txt",
+          "id": "809fa1ed21450f59"
         }
       ]
     },
@@ -1958,8 +1958,8 @@
       "licence": "Apache-2.0",
       "texts": [
         {
-          "title": "LICENSE",
-          "id": "cfc7749b96f63bd3"
+          "title": "LICENSE.txt",
+          "id": "809fa1ed21450f59"
         }
       ]
     },

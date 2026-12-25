@@ -25,8 +25,8 @@ than 1.2.7 predate this file.
 - The Preview tab logs in to the server typed in its address field, which starts with the paired
   server. An unpaired app can log in to watch streams, and the tab shows which server the session is
   on. Streaming, uploads and updates stay with the paired server. Logging in works with the server's
-  panel address only, not with another name for it or an IPv6 address, and needs a server version
-  that accepts this app's login.
+  panel address only, not with another name for it or an IPv6 address, and needs RdestStream Server
+  1.0.0 or later.
 - Release builds connect only to `https://` servers: pairing, login, viewing, uploads, updates and
   WebRTC publishing. An app paired to an `http://` server has to be paired again with an `https://`
   address. The address typed on the pairing screen is saved only after the pairing succeeds. An IPv4
