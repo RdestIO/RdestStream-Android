@@ -7,8 +7,8 @@ RTSP or WebRTC (WHIP) to the server's MediaMTX. The server's web panel manages s
 recordings and app updates.
 
 It is a fork of [dkrivoruchko/ScreenStream](https://github.com/dkrivoruchko/ScreenStream) (MIT
-licensed, see [LICENSE](LICENSE)). The MJPEG module of the original was removed; the RTSP module
-remains, and the WebRTC module publishes over WHIP.
+licensed). The MJPEG module of the original was removed; the RTSP module remains, and the WebRTC
+module publishes over WHIP.
 
 ## Features
 
@@ -47,6 +47,7 @@ docker build --no-cache-filter run -f docker/Dockerfile.test .           # unit 
 docker build --no-cache-filter run -f docker/Dockerfile.lint .           # Android Lint, every module
 docker build -f docker/Dockerfile.build --output type=local,dest=out .   # debug APK
 sh scripts/release-rehearsal.sh                                          # release APK, throwaway key
+sh scripts/third-party-notices.sh                                        # THIRD-PARTY-NOTICES.md, licences screen
 ```
 
 - `--no-cache-filter run` runs the tests or lint again; without it BuildKit replays the result of an
@@ -60,12 +61,18 @@ sh scripts/release-rehearsal.sh                                          # relea
   the findings the code had when this repository started.
 - The release rehearsal generates a throwaway key, builds as the release workflow does and writes
   `out/release/rdeststream.apk` and the output of `apksigner verify --print-certs`; it fails unless
-  the APK carries the throwaway key's certificate, is `pl.rdest.screenstream` and is not debuggable.
+  the APK carries the throwaway key's certificate, is `pl.rdest.screenstream`, is not debuggable
+  and has the licences screen's data, naming every native library in the APK.
+- `scripts/third-party-notices.sh` regenerates `THIRD-PARTY-NOTICES.md` and
+  `app/src/main/assets/notices.json` from the dependencies of the release APK and `licenses/`
+  ([licenses/README.md](licenses/README.md)); with `--check` it fails when either is stale. Run it
+  after a dependency change and commit the result.
 
-CI (`.github/workflows/ci.yml`) runs the same commands, plus actionlint, zizmor, hadolint,
-shellcheck, the Gradle wrapper checksum, the check that the three Dockerfiles share one sdk stage,
-the changelog check and the DCO sign-off check. A weekly workflow scans the libraries of the
-release APK with Trivy; `.trivyignore.yaml` lists reviewed findings until their `expired_at`.
+CI (`.github/workflows/ci.yml`) runs the same commands, `scripts/third-party-notices.sh --check`
+included, plus actionlint, zizmor, hadolint, shellcheck, the Gradle wrapper checksum, the check
+that the three Dockerfiles share one sdk stage, the changelog check and the DCO sign-off check.
+A weekly workflow scans the libraries of the release APK with Trivy; `.trivyignore.yaml` lists
+reviewed findings until their `expired_at`.
 
 ## Pairing with your server
 
@@ -113,7 +120,19 @@ environment `release`. It refuses a tag whose commit is not on `main`, a tag tha
 `docker/Dockerfile.build`, never from the build cache, fails unless the signing certificate's
 SHA-256 equals the variable `RELEASE_CERT_SHA256` of the `release` environment and the APK is
 `pl.rdest.screenstream` and not debuggable, and publishes a GitHub release with `rdeststream.apk`,
-`rdeststream.apk.sha256` and `changelog.json`; the run's summary shows the certificate.
+`rdeststream.apk.sha256`, `changelog.json` and the source bundles of `licenses/components.json`;
+the run's summary shows the certificate and the bundles' SHA-256. A source bundle, today
+`UVCAndroid-1.0.13-source.tar.gz`, is the corresponding source of the LGPL-2.1 libusb inside the
+UVCAndroid AAR: the upstream commit, checked against its tree hash and repacked reproducibly by
+`scripts/source-bundles.sh`, which also builds it locally. The app's licences screen names it.
+
+The bundles are fetched before the keystore is read and the APK is built. A download that fails on
+the network, with HTTP 408, 429 or 5xx is tried three times, 30 seconds apart, or after the
+`Retry-After` of a 429 if that is at most 5 minutes; a failure ends the run before anything is
+published. If the upstream commit or repository is gone for good, no release can be made until
+`url` of that bundle in `licenses/components.json` points to another copy of the same tree, such
+as the asset of the same name attached to an earlier release of this repository. `treeSha256`
+stays as it is and is checked against whatever the URL returns.
 
 The workflow relies on repository settings it cannot check itself:
 
@@ -184,5 +203,11 @@ For each release:
 
 ## License
 
-MIT, same as the original project. Original work Copyright (c) Dmytro Kryvoruchko
-([dkrivoruchko/ScreenStream](https://github.com/dkrivoruchko/ScreenStream)).
+Apache License 2.0: [LICENSE](LICENSE) and [NOTICE](NOTICE). The app is based on
+[ScreenStream](https://github.com/dkrivoruchko/ScreenStream), Copyright (c) 2016 Dmytro
+Kryvoruchko, under the MIT License, whose text is in
+[licenses/screenstream/LICENSE](licenses/screenstream/LICENSE) and in `NOTICE`. Third-party
+components of the APK, native libraries included, and their licences:
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md); the app shows the same under About,
+Open-source licences. The logo files are under the Apache License too; it grants no rights to the
+names "Rdest" and "RdestStream" or the logo as trademarks: [TRADEMARKS.md](TRADEMARKS.md).

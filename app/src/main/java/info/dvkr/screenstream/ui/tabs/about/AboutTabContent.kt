@@ -23,6 +23,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,8 +51,6 @@ import info.dvkr.screenstream.update.AppUpdateState
 import org.koin.compose.koinInject
 import kotlin.math.roundToInt
 
-// This app is based on ScreenStream (MIT). The full attribution and license text live in the
-// LICENSE file at the repository root - it is intentionally not surfaced in the UI.
 @Composable
 public fun AboutTabContent(modifier: Modifier = Modifier) {
     Column(
@@ -94,6 +96,12 @@ public fun AboutTabContent(modifier: Modifier = Modifier) {
         TextButton(onClick = { context.openStringUrl("https://rdest.io") }) {
             Text(text = stringResource(id = R.string.app_tab_about_website), maxLines = 1)
         }
+
+        var showLicences by rememberSaveable { mutableStateOf(false) }
+        TextButton(onClick = { showLicences = true }) {
+            Text(text = stringResource(id = R.string.app_licences_title))
+        }
+        if (showLicences) OpenSourceLicencesDialog(onDismiss = { showLicences = false })
     }
 }
 

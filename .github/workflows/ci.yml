@@ -37,6 +37,11 @@ jobs:
           path: ${{ runner.temp }}/test-reports
           if-no-files-found: ignore
           retention-days: 7
+      # Fails when THIRD-PARTY-NOTICES.md or the licences screen's notices.json no longer matches
+      # releaseRuntimeClasspath, coreLibraryDesugaring, the native libraries in their archives or
+      # licenses/, and when a component is missing from licenses/components.json.
+      - name: Third-party notices
+        run: sh scripts/third-party-notices.sh --check
 
   lint:
     name: Android Lint

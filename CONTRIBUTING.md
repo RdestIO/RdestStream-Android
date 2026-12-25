@@ -57,6 +57,12 @@ A pull request needs:
   `app/build.gradle.kts` and the matching entry at the top of
   `CHANGELOG.md`, which the app shows on its update card;
 - updated documentation (`README.md`) when one of its statements changes;
+- after a change of dependencies or of `licenses/`, the output of
+  `sh scripts/third-party-notices.sh` committed (`THIRD-PARTY-NOTICES.md`
+  and `app/src/main/assets/notices.json`; CI fails when they are stale). A
+  new dependency whose licence is not Apache-2.0, or that bundles native
+  libraries, needs an entry in `licenses/components.json`
+  ([licenses/README.md](licenses/README.md));
 - no secrets: no keystores, passwords, tokens or keys, not even in tests or
   examples, and no host names or addresses of real deployments;
 - a `Signed-off-by:` line on every commit (below).
@@ -75,6 +81,15 @@ line of it and signs off every commit (next section); an agent cannot
 certify the Developer Certificate of Origin. The pull request states that
 an agent wrote the change. Instructions for agents are in
 [AGENTS.md](AGENTS.md).
+
+## Licence of contributions
+
+This project is licensed under the [Apache License 2.0](LICENSE).
+Contributions are accepted under the same licence (inbound = outbound, as
+section 5 of the licence states); there is no contributor licence
+agreement. Code taken from another project keeps its copyright and licence
+notices and is listed in `NOTICE` and `licenses/components.json`; adding it
+is a licence-relevant change for a maintainer to approve.
 
 ## Developer Certificate of Origin
 

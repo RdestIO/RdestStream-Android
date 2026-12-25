@@ -16,6 +16,8 @@ out-test/
 out-lint/
 out-locks/
 out-lint-baseline/
+out-notices/
+out-source/
 
 # Gradle files
 .gradle/

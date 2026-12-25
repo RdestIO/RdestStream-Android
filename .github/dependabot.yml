@@ -16,6 +16,10 @@
 version: 2
 updates:
   # gradle/libs.versions.toml, libraries and plugins, and the plugin of settings.gradle.kts.
+  # The two AARs with native libraries built outside their own project are pinned to a version in
+  # licenses/components.json: "Third-party notices" (ci.yml) fails on any new version of them until
+  # their native libraries and licences are checked again. They are left out of the group, so each
+  # comes in a pull request of its own and only that one fails.
   - package-ecosystem: gradle
     directory: /
     schedule:
@@ -25,6 +29,7 @@ updates:
     groups:
       gradle:
         patterns: ["*"]
+        exclude-patterns: ["io.getstream:stream-webrtc-android", "com.herohan:UVCAndroid"]
         update-types: [minor, patch]
 
   # FROM lines, tag and digest together: the two JDK images of docker/Dockerfile.* and the Python

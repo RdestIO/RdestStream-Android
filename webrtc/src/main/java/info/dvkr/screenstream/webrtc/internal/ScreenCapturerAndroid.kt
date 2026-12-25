@@ -15,7 +15,8 @@ import org.webrtc.ThreadUtils
  * Screen capturer that drives a [MediaProjection] created and owned externally (by the common
  * ProjectionCoordinator / foreground service). Unlike org.webrtc.ScreenCapturerAndroid it does NOT
  * create or stop the MediaProjection itself, so it is safe to use alongside ProjectionCoordinator's
- * projection lifecycle. Ported from the reference ScreenStream WebRTC module.
+ * projection lifecycle. Ported from the reference ScreenStream WebRTC module, which follows org.webrtc.ScreenCapturerAndroid:
+ * Copyright 2016 The WebRTC project authors, BSD 3-Clause License (licenses/webrtc/webrtc/LICENSE).
  */
 internal class ScreenCapturerAndroid(
     private val surfaceTextureHelper: SurfaceTextureHelper,

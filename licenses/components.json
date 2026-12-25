@@ -1,0 +1,837 @@
+{
+  "releases": "https://github.com/RdestIO/RdestStream-Android/releases/tag/v",
+  "sourceBundles": [
+    {
+      "asset": "UVCAndroid-1.0.13-source.tar.gz",
+      "url": "https://codeload.github.com/shiyinghan/UVCAndroid/tar.gz/6018c7f20238832929cf61427427bb7828056260",
+      "repository": "https://github.com/shiyinghan/UVCAndroid",
+      "commit": "6018c7f20238832929cf61427427bb7828056260",
+      "treeSha256": "078175c358ce7626df9db00ccb054c354728622be126179bed2fd64c1890ba23"
+    }
+  ],
+  "components": [
+    {
+      "name": "RdestStream",
+      "kind": "app",
+      "licence": "Apache-2.0",
+      "copyright": "Copyright 2026 Rdest.io",
+      "url": "https://github.com/RdestIO/RdestStream-Android",
+      "texts": [
+        { "file": "LICENSE" },
+        { "file": "NOTICE" }
+      ]
+    },
+    {
+      "name": "ScreenStream",
+      "kind": "source",
+      "licence": "MIT",
+      "url": "https://github.com/dkrivoruchko/ScreenStream",
+      "files": ["app", "common", "rtsp", "webrtc"],
+      "texts": [
+        {
+          "file": "licenses/screenstream/LICENSE",
+          "source": "https://raw.githubusercontent.com/dkrivoruchko/ScreenStream/68b2f7434f9737b4b6c36c5bde42010768588e88/LICENSE",
+          "sha256": "568c7362f883d223f06635a8f70c09da69557dfca20a3e4b4e416927ad502066"
+        }
+      ]
+    },
+    {
+      "name": "QR Code generator library (Project Nayuki)",
+      "kind": "source",
+      "licence": "MIT",
+      "url": "https://www.nayuki.io/page/qr-code-generator-library",
+      "files": ["common/src/main/java/io/nayuki/qrcodegen"],
+      "texts": [
+        {
+          "file": "licenses/nayuki-qrcodegen/LICENSE",
+          "source": "the header of every file in common/src/main/java/io/nayuki/qrcodegen",
+          "sha256": "59fe6a8b986018606a551a7b3a61d0eaaa254886cb3b7c6a118803786112ae9c"
+        }
+      ]
+    },
+    {
+      "name": "ExoPlayer (MediaCodecUtil.isSoftwareOnly)",
+      "kind": "source",
+      "licence": "Apache-2.0",
+      "copyright": "Copyright (C) 2016 The Android Open Source Project",
+      "url": "https://github.com/google/ExoPlayer",
+      "files": ["rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/EncoderUtils.kt"],
+      "texts": [{ "file": "LICENSE" }]
+    },
+    {
+      "name": "RootEncoder",
+      "kind": "source",
+      "licence": "Apache-2.0",
+      "version": "2.5.9",
+      "copyright": "Copyright (C) 2024 pedroSG94",
+      "url": "https://github.com/pedroSG94/RootEncoder",
+      "files": [
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/EncoderUtils.kt",
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/audio/AudioCapture.kt",
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/audio/G711Codec.kt",
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/models.kt",
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/rtsp/RtcpReporter.kt",
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/rtsp/RtspUrl.kt",
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/rtsp/client/RtspClient.kt",
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/rtsp/client/RtspClientMessageHandler.kt",
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/rtsp/core/SdpBuilder.kt",
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/rtsp/packets/AacPacket.kt",
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/rtsp/packets/Av1Packet.kt",
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/rtsp/packets/BaseRtpPacket.kt",
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/rtsp/packets/G711Packet.kt",
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/rtsp/packets/H264Packet.kt",
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/rtsp/packets/H265Packet.kt",
+        "rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/rtsp/packets/OpusPacket.kt"
+      ],
+      "texts": [{ "file": "LICENSE" }]
+    },
+    {
+      "name": "AndroidX Activity (enableEdgeToEdge)",
+      "kind": "source",
+      "licence": "Apache-2.0",
+      "copyright": "Copyright 2023 The Android Open Source Project",
+      "url": "https://android.googlesource.com/platform/frameworks/support/+/androidx-main/activity",
+      "files": ["app/src/main/java/info/dvkr/screenstream/ui/enableEdgeToEdge.kt"],
+      "texts": [{ "file": "LICENSE" }]
+    },
+    {
+      "name": "WebRTC (org.webrtc.ScreenCapturerAndroid)",
+      "kind": "source",
+      "licence": "BSD-3-Clause",
+      "copyright": "Copyright 2016 The WebRTC project authors",
+      "url": "https://webrtc.googlesource.com/src",
+      "files": ["webrtc/src/main/java/info/dvkr/screenstream/webrtc/internal/ScreenCapturerAndroid.kt"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/webrtc/LICENSE",
+          "source": "https://raw.githubusercontent.com/GetStream/webrtc/4655e557d1206a42899b6b03fbf017fc64c654cc/LICENSE",
+          "sha256": "ab00a482b6a3902e40211b43c5d0441962ea99b6cc7c25c0f243fa270b78d482"
+        },
+        {
+          "file": "licenses/webrtc/webrtc/PATENTS",
+          "source": "https://raw.githubusercontent.com/GetStream/webrtc/4655e557d1206a42899b6b03fbf017fc64c654cc/PATENTS",
+          "sha256": "01462e2068d1a04c2274f3389773014c14ed9bc3446b28303543bd3e3c064145"
+        }
+      ]
+    },
+    {
+      "name": "Material Symbols and Material Icons",
+      "kind": "source",
+      "licence": "Apache-2.0",
+      "url": "https://github.com/google/material-design-icons",
+      "files": [
+        "app/src/main/res/drawable/add_24px.xml",
+        "app/src/main/res/drawable/arrow_back_24px.xml",
+        "app/src/main/res/drawable/aspect_ratio_24px.xml",
+        "app/src/main/res/drawable/check_small_24px.xml",
+        "app/src/main/res/drawable/chevron_right_24px.xml",
+        "app/src/main/res/drawable/close_24px.xml",
+        "app/src/main/res/drawable/cloud_upload_24px.xml",
+        "app/src/main/res/drawable/drag_indicator_24px.xml",
+        "app/src/main/res/drawable/folder_24px.xml",
+        "app/src/main/res/drawable/fullscreen_24px.xml",
+        "app/src/main/res/drawable/grid_play_24px.xml",
+        "app/src/main/res/drawable/help_24px.xml",
+        "app/src/main/res/drawable/ic_notification_recording_24dp.xml",
+        "app/src/main/res/drawable/info_24px.xml",
+        "app/src/main/res/drawable/info_filled_24px.xml",
+        "app/src/main/res/drawable/license_24px.xml",
+        "app/src/main/res/drawable/live_tv_24px.xml",
+        "app/src/main/res/drawable/mic_24px.xml",
+        "app/src/main/res/drawable/mic_off_24px.xml",
+        "app/src/main/res/drawable/more_vert_24px.xml",
+        "app/src/main/res/drawable/notifications_24px.xml",
+        "app/src/main/res/drawable/palette_24px.xml",
+        "app/src/main/res/drawable/picture_in_picture_24px.xml",
+        "app/src/main/res/drawable/privacy_tip_24px.xml",
+        "app/src/main/res/drawable/radio_button_checked_24px.xml",
+        "app/src/main/res/drawable/receipt_long_24px.xml",
+        "app/src/main/res/drawable/refresh_24px.xml",
+        "app/src/main/res/drawable/settings_24px.xml",
+        "app/src/main/res/drawable/settings_filled_24px.xml",
+        "app/src/main/res/drawable/star_rate_24px.xml",
+        "app/src/main/res/drawable/stream_24px.xml",
+        "app/src/main/res/drawable/tile_small_24px.xml",
+        "app/src/main/res/drawable/translate_24px.xml",
+        "app/src/main/res/drawable/video_library_24px.xml",
+        "app/src/main/res/drawable/volume_off_24px.xml",
+        "app/src/main/res/drawable/volume_up_24px.xml",
+        "common/src/main/res/drawable/cast_warning_24px.xml",
+        "common/src/main/res/drawable/chevron_right_24px.xml",
+        "rtsp/src/main/res/drawable/arrow_drop_down_24px.xml",
+        "rtsp/src/main/res/drawable/check_small_24px.xml",
+        "rtsp/src/main/res/drawable/close_24px.xml",
+        "rtsp/src/main/res/drawable/mic_24px.xml",
+        "rtsp/src/main/res/drawable/mic_off_24px.xml",
+        "rtsp/src/main/res/drawable/mobile_speaker_24px.xml",
+        "rtsp/src/main/res/drawable/play_arrow_24px.xml",
+        "rtsp/src/main/res/drawable/stop_24px.xml",
+        "rtsp/src/main/res/drawable/volume_off_24px.xml"
+      ],
+      "texts": [{ "file": "LICENSE" }]
+    },
+    {
+      "name": "Material Design Icons (Pictogrammers)",
+      "kind": "source",
+      "licence": "Apache-2.0",
+      "url": "https://pictogrammers.com/library/mdi/",
+      "files": [
+        "app/src/main/res/drawable/github.xml",
+        "app/src/main/res/drawable/theme_light_dark.xml",
+        "rtsp/src/main/res/drawable/protocol_24px.xml"
+      ],
+      "texts": [
+        { "file": "LICENSE" },
+        {
+          "file": "licenses/pictogrammers/Pictogrammers-Free-License.txt",
+          "source": "https://raw.githubusercontent.com/Templarian/MaterialDesign/2424e748e0cc63ab7b9c095a099b9fe239b737c0/LICENSE",
+          "sha256": "3bae6305bcaa6d10219b999f65c342034c2d40b1c0e8567fa08605e73ccba829"
+        }
+      ]
+    },
+    {
+      "name": "Roboto Mono",
+      "kind": "source",
+      "licence": "Apache-2.0",
+      "version": "3.000",
+      "copyright": "Copyright 2015 The Roboto Mono Project Authors",
+      "url": "https://github.com/googlefonts/robotomono",
+      "files": ["common/src/main/res/font/roboto_mono_bold.ttf"],
+      "texts": [
+        { "file": "LICENSE" },
+        {
+          "file": "licenses/roboto-mono/OFL.txt",
+          "source": "https://raw.githubusercontent.com/googlefonts/robotomono/7bf0b33178844cc7d0c9915b746ece1be7f46bea/OFL.txt",
+          "sha256": "50ab8dd54680d3473f649c9db86fece88434d097c7834475c1c72d2f8c429215"
+        }
+      ]
+    },
+    {
+      "name": "UVCCamera",
+      "kind": "native",
+      "licence": "Apache-2.0",
+      "copyright": "Copyright (c) 2014-2017 saki t_saki@serenegiant.com",
+      "url": "https://github.com/shiyinghan/UVCAndroid",
+      "artifact": "com.herohan:UVCAndroid:1.0.13",
+      "natives": ["libUVCCamera.so"],
+      "texts": [
+        {
+          "file": "licenses/uvcandroid/LICENSE",
+          "source": "https://raw.githubusercontent.com/shiyinghan/UVCAndroid/6018c7f20238832929cf61427427bb7828056260/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ]
+    },
+    {
+      "name": "RapidJSON",
+      "kind": "native",
+      "licence": "MIT",
+      "url": "https://github.com/Tencent/rapidjson",
+      "artifact": "com.herohan:UVCAndroid:1.0.13",
+      "natives": ["libUVCCamera.so"],
+      "texts": [
+        {
+          "file": "licenses/uvcandroid/rapidjson/license.txt",
+          "source": "https://raw.githubusercontent.com/shiyinghan/UVCAndroid/6018c7f20238832929cf61427427bb7828056260/libuvccamera/src/main/jni/rapidjson/license.txt",
+          "sha256": "d6c08187e0df5acaa0a4ad7fbe89986748b50dc076d00173d8bee6def0a3a770"
+        }
+      ]
+    },
+    {
+      "name": "libuvc",
+      "kind": "native",
+      "licence": "BSD-3-Clause",
+      "url": "https://github.com/libuvc/libuvc",
+      "artifact": "com.herohan:UVCAndroid:1.0.13",
+      "natives": ["libuvc.so"],
+      "texts": [
+        {
+          "file": "licenses/uvcandroid/libuvc/LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/shiyinghan/UVCAndroid/6018c7f20238832929cf61427427bb7828056260/libuvccamera/src/main/jni/libuvc/LICENSE.txt",
+          "sha256": "57a7ba48475cb7f0aaddfb79ef32e742a19901908f0287b6827da336477b212e"
+        }
+      ]
+    },
+    {
+      "name": "libusb",
+      "kind": "native",
+      "version": "1.0.25, with the changes of UVCAndroid 1.0.13",
+      "licence": "LGPL-2.1-or-later",
+      "url": "https://libusb.info",
+      "artifact": "com.herohan:UVCAndroid:1.0.13",
+      "natives": ["libusb1.0.so"],
+      "source": {
+        "asset": "UVCAndroid-1.0.13-source.tar.gz",
+        "path": "libuvccamera/src/main/jni/libusb"
+      },
+      "texts": [
+        {
+          "file": "licenses/uvcandroid/libusb/COPYING",
+          "source": "https://raw.githubusercontent.com/shiyinghan/UVCAndroid/6018c7f20238832929cf61427427bb7828056260/libuvccamera/src/main/jni/libusb/COPYING",
+          "sha256": "5df07007198989c622f5d41de8d703e7bef3d0e79d62e24332ee739a452af62a"
+        },
+        {
+          "file": "licenses/uvcandroid/libusb/AUTHORS",
+          "source": "https://raw.githubusercontent.com/shiyinghan/UVCAndroid/6018c7f20238832929cf61427427bb7828056260/libuvccamera/src/main/jni/libusb/AUTHORS",
+          "sha256": "ad088562f2c790ed73496c142235a3e788d2f8dd7c59e135422b39dc0cc7d23a"
+        }
+      ]
+    },
+    {
+      "name": "libjpeg-turbo",
+      "kind": "native",
+      "version": "2.1.2",
+      "licence": "IJG AND BSD-3-Clause AND Zlib",
+      "url": "https://libjpeg-turbo.org",
+      "artifact": "com.herohan:UVCAndroid:1.0.13",
+      "natives": ["libjpeg-turbo212.so"],
+      "texts": [
+        {
+          "file": "licenses/uvcandroid/libjpeg-turbo/LICENSE.md",
+          "source": "https://raw.githubusercontent.com/shiyinghan/UVCAndroid/6018c7f20238832929cf61427427bb7828056260/libuvccamera/src/main/jni/libjpeg-turbo/LICENSE.md",
+          "sha256": "7d8683a7f048e715e08b4cada8b7f0d9a6ab8afad88ed09c1143ef764ecbc0f2"
+        },
+        {
+          "file": "licenses/uvcandroid/libjpeg-turbo/README.ijg",
+          "source": "https://raw.githubusercontent.com/shiyinghan/UVCAndroid/6018c7f20238832929cf61427427bb7828056260/libuvccamera/src/main/jni/libjpeg-turbo/README.ijg",
+          "sha256": "4b7b9f8c03bb8d60270dfd12684e70ab21e4abfd27e73905cd1a7c4cae6f5cdb"
+        }
+      ]
+    },
+    {
+      "name": "libyuv",
+      "kind": "native",
+      "version": "LIBYUV_VERSION 1840",
+      "licence": "BSD-3-Clause",
+      "url": "https://chromium.googlesource.com/libyuv/libyuv",
+      "artifact": "com.herohan:UVCAndroid:1.0.13",
+      "natives": ["libyuv.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/libyuv/LICENSE",
+          "source": "https://chromium.googlesource.com/libyuv/libyuv/+/a6a2ec654b1be1166b376476a7555c89eca0c275/LICENSE",
+          "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f"
+        },
+        {
+          "file": "licenses/webrtc/libyuv/PATENTS",
+          "source": "https://chromium.googlesource.com/libyuv/libyuv/+/a6a2ec654b1be1166b376476a7555c89eca0c275/PATENTS",
+          "sha256": "4da84211f947c6f9f7dd8fbce513e1522e01833407ae732b8c9a2bbb75fed495"
+        }
+      ]
+    },
+    {
+      "name": "WebRTC",
+      "kind": "native",
+      "version": "M125 (GetStream/webrtc m125.4)",
+      "licence": "BSD-3-Clause",
+      "url": "https://github.com/GetStream/webrtc",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/webrtc/LICENSE",
+          "source": "https://raw.githubusercontent.com/GetStream/webrtc/4655e557d1206a42899b6b03fbf017fc64c654cc/LICENSE",
+          "sha256": "ab00a482b6a3902e40211b43c5d0441962ea99b6cc7c25c0f243fa270b78d482"
+        },
+        {
+          "file": "licenses/webrtc/webrtc/PATENTS",
+          "source": "https://raw.githubusercontent.com/GetStream/webrtc/4655e557d1206a42899b6b03fbf017fc64c654cc/PATENTS",
+          "sha256": "01462e2068d1a04c2274f3389773014c14ed9bc3446b28303543bd3e3c064145"
+        }
+      ]
+    },
+    {
+      "name": "Abseil",
+      "kind": "native",
+      "licence": "Apache-2.0",
+      "url": "https://abseil.io",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/abseil-cpp/LICENSE",
+          "source": "https://chromium.googlesource.com/chromium/src/third_party/+/f36c4b6e56aaa94606c87fa0c3f7cbdbb5c70546/abseil-cpp/LICENSE",
+          "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747"
+        }
+      ]
+    },
+    {
+      "name": "BoringSSL",
+      "kind": "native",
+      "licence": "OpenSSL AND ISC AND MIT AND BSD-3-Clause",
+      "url": "https://boringssl.googlesource.com/boringssl",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/boringssl/LICENSE",
+          "source": "https://boringssl.googlesource.com/boringssl/+/f94f3ed3965ea033001fb9ae006084eee408b861/LICENSE",
+          "sha256": "a78d37138db9a43843736b2973284b61af19cd5384cf3c752e922171b0d4fc56"
+        },
+        {
+          "file": "licenses/webrtc/fiat/LICENSE",
+          "source": "https://boringssl.googlesource.com/boringssl/+/f94f3ed3965ea033001fb9ae006084eee408b861/third_party/fiat/LICENSE",
+          "sha256": "43e358d7b6eb109d0f51f7b3a090fd82607965767c25fadee39e922475de2061"
+        }
+      ]
+    },
+    {
+      "name": "CRC32C",
+      "kind": "native",
+      "licence": "BSD-3-Clause",
+      "url": "https://github.com/google/crc32c",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/crc32c/LICENSE",
+          "source": "https://chromium.googlesource.com/external/github.com/google/crc32c/+/fa5ade41ee480003d9c5af6f43567ba22e4e17e6/LICENSE",
+          "sha256": "a1f30b77c01e0995fa32a00119e00749e8731ee8a3c4c3549bce74083c72b0b6"
+        }
+      ]
+    },
+    {
+      "name": "cpu_features",
+      "kind": "native",
+      "licence": "Apache-2.0",
+      "url": "https://github.com/google/cpu_features",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/cpu_features/LICENSE",
+          "source": "https://chromium.googlesource.com/external/github.com/google/cpu_features/+/936b9ab5515dead115606559502e3864958f7f6e/LICENSE",
+          "sha256": "af272c1b4dd08dd61d43e001d3134119d03ca7a2b057a64f7355fdf27fbea3dd"
+        }
+      ]
+    },
+    {
+      "name": "dav1d",
+      "kind": "native",
+      "licence": "BSD-2-Clause",
+      "url": "https://code.videolan.org/videolan/dav1d",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/dav1d/COPYING",
+          "source": "https://chromium.googlesource.com/external/github.com/videolan/dav1d/+/006ca01d387ac6652825d6cce1a57b2de67dbf8d/COPYING",
+          "sha256": "b327887de263238deaa80c34cdd2ff3e0ba1d35db585ce14a37ce3e74ee389e9"
+        }
+      ]
+    },
+    {
+      "name": "JsonCpp",
+      "kind": "native",
+      "licence": "MIT or public domain",
+      "url": "https://github.com/open-source-parsers/jsoncpp",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/jsoncpp/LICENSE",
+          "source": "https://chromium.googlesource.com/chromium/src/third_party/+/f36c4b6e56aaa94606c87fa0c3f7cbdbb5c70546/jsoncpp/LICENSE",
+          "sha256": "76c45ece83a26117f86f4e349e7df118708e061e87225328fb478ce1e8b3eb86"
+        }
+      ]
+    },
+    {
+      "name": "libaom",
+      "kind": "native",
+      "licence": "BSD-2-Clause",
+      "url": "https://aomedia.googlesource.com/aom",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/libaom/LICENSE",
+          "source": "https://aomedia.googlesource.com/aom/+/eefd5585a0c4c204fcf7d30065f8c2ca35c38a82/LICENSE",
+          "sha256": "4764a286d8b2faeaf42f4418e7d7a28d58fc8fd4d00a3d0a7f44b0a4099de7f2"
+        },
+        {
+          "file": "licenses/webrtc/libaom/PATENTS",
+          "source": "https://aomedia.googlesource.com/aom/+/eefd5585a0c4c204fcf7d30065f8c2ca35c38a82/PATENTS",
+          "sha256": "661fb8e504744e95587b556b94a58343448300606a41bea8c7a9b97125696e61"
+        }
+      ]
+    },
+    {
+      "name": "libc++",
+      "kind": "native",
+      "licence": "Apache-2.0 WITH LLVM-exception",
+      "url": "https://libcxx.llvm.org",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/libc++/LICENSE.TXT",
+          "source": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx/+/e3b94d0e5b86883fd77696bf10dc33ba250ba99b/LICENSE.TXT",
+          "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+        }
+      ]
+    },
+    {
+      "name": "libc++abi",
+      "kind": "native",
+      "licence": "Apache-2.0 WITH LLVM-exception",
+      "url": "https://libcxxabi.llvm.org",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/libc++abi/LICENSE.TXT",
+          "source": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi/+/932d253fedb390a08b17ec3a92469a4553934a6a/LICENSE.TXT",
+          "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+        }
+      ]
+    },
+    {
+      "name": "libunwind",
+      "kind": "native",
+      "licence": "Apache-2.0 WITH LLVM-exception",
+      "url": "https://github.com/llvm/llvm-project/tree/main/libunwind",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/libunwind/LICENSE.TXT",
+          "source": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind/+/419b03c0b8f20d6da9ddcb0d661a94a97cdd7dad/LICENSE.TXT",
+          "sha256": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d"
+        }
+      ]
+    },
+    {
+      "name": "libevent",
+      "kind": "native",
+      "licence": "BSD-3-Clause",
+      "url": "https://libevent.org",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/libevent/LICENSE",
+          "source": "https://chromium.googlesource.com/chromium/src/third_party/+/f36c4b6e56aaa94606c87fa0c3f7cbdbb5c70546/libevent/LICENSE",
+          "sha256": "9ad1d4223b80349f3d3ab9cec92f93431b9da14a1b5d41de468ce054a28cf8aa"
+        }
+      ]
+    },
+    {
+      "name": "libsrtp",
+      "kind": "native",
+      "licence": "BSD-3-Clause",
+      "url": "https://github.com/cisco/libsrtp",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/libsrtp/LICENSE",
+          "source": "https://chromium.googlesource.com/chromium/deps/libsrtp/+/7a7e64c8b5a632f55929cb3bb7d3e6fb48c3205a/LICENSE",
+          "sha256": "8e19d42a1eec9561f3f347253ddf2e385c55f392f025bb0fd41b88dbf38db5ae"
+        }
+      ]
+    },
+    {
+      "name": "libvpx",
+      "kind": "native",
+      "licence": "BSD-3-Clause",
+      "url": "https://chromium.googlesource.com/webm/libvpx",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/libvpx/LICENSE",
+          "source": "https://chromium.googlesource.com/webm/libvpx/+/8762f5efb2917765316a198e6713f0bc93b07c9b/LICENSE",
+          "sha256": "8267348d5af1262c11d1a08de2f5afc77457755f1ac658627dd9acf71011d615"
+        },
+        {
+          "file": "licenses/webrtc/libvpx/PATENTS",
+          "source": "https://chromium.googlesource.com/webm/libvpx/+/8762f5efb2917765316a198e6713f0bc93b07c9b/PATENTS",
+          "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c"
+        }
+      ]
+    },
+    {
+      "name": "libyuv",
+      "kind": "native",
+      "licence": "BSD-3-Clause",
+      "url": "https://chromium.googlesource.com/libyuv/libyuv",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/libyuv/LICENSE",
+          "source": "https://chromium.googlesource.com/libyuv/libyuv/+/a6a2ec654b1be1166b376476a7555c89eca0c275/LICENSE",
+          "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f"
+        },
+        {
+          "file": "licenses/webrtc/libyuv/PATENTS",
+          "source": "https://chromium.googlesource.com/libyuv/libyuv/+/a6a2ec654b1be1166b376476a7555c89eca0c275/PATENTS",
+          "sha256": "4da84211f947c6f9f7dd8fbce513e1522e01833407ae732b8c9a2bbb75fed495"
+        }
+      ]
+    },
+    {
+      "name": "Opus",
+      "kind": "native",
+      "licence": "BSD-3-Clause",
+      "url": "https://opus-codec.org",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/opus/COPYING",
+          "source": "https://chromium.googlesource.com/chromium/src/third_party/+/f36c4b6e56aaa94606c87fa0c3f7cbdbb5c70546/opus/src/COPYING",
+          "sha256": "8338ce8d922bb4416ce3dd1e5680173332435e3f0755007ac7801ccd674fe682"
+        }
+      ]
+    },
+    {
+      "name": "PFFFT",
+      "kind": "native",
+      "licence": "FFTPACK (BSD-style)",
+      "url": "https://bitbucket.org/jpommier/pffft",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/pffft/LICENSE",
+          "source": "https://chromium.googlesource.com/chromium/src/third_party/+/f36c4b6e56aaa94606c87fa0c3f7cbdbb5c70546/pffft/LICENSE",
+          "sha256": "a46200592eb193853527250da098e6bb0c75424e7a2c7db8da526c4f301c3d88"
+        }
+      ]
+    },
+    {
+      "name": "Protocol Buffers",
+      "kind": "native",
+      "licence": "BSD-3-Clause",
+      "url": "https://protobuf.dev",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/protobuf/LICENSE",
+          "source": "https://chromium.googlesource.com/chromium/src/third_party/+/f36c4b6e56aaa94606c87fa0c3f7cbdbb5c70546/protobuf/LICENSE",
+          "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+        }
+      ]
+    },
+    {
+      "name": "RNNoise",
+      "kind": "native",
+      "licence": "BSD-3-Clause",
+      "url": "https://github.com/xiph/rnnoise",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/rnnoise/COPYING",
+          "source": "https://chromium.googlesource.com/chromium/src/third_party/+/f36c4b6e56aaa94606c87fa0c3f7cbdbb5c70546/rnnoise/COPYING",
+          "sha256": "e2f59ff41d9d03adc3dcf3deff170f8c8cf4a6eb4a9b174762a7656d23200ffa"
+        }
+      ]
+    },
+    {
+      "name": "zlib",
+      "kind": "native",
+      "licence": "Zlib",
+      "url": "https://zlib.net",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/zlib/LICENSE",
+          "source": "https://chromium.googlesource.com/chromium/src/third_party/+/f36c4b6e56aaa94606c87fa0c3f7cbdbb5c70546/zlib/LICENSE",
+          "sha256": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c"
+        }
+      ]
+    },
+    {
+      "name": "JNI Zero",
+      "kind": "native",
+      "licence": "BSD-3-Clause",
+      "url": "https://chromium.googlesource.com/chromium/src/third_party/jni_zero",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/jni_zero/LICENSE",
+          "source": "https://chromium.googlesource.com/chromium/src/third_party/+/f36c4b6e56aaa94606c87fa0c3f7cbdbb5c70546/jni_zero/LICENSE",
+          "sha256": "57faf03e216d5628169a779df31a842347e55c8e6567e1107b6cb8fb90175b59"
+        }
+      ]
+    },
+    {
+      "name": "Base64 (Bob Withers)",
+      "kind": "native",
+      "licence": "Permissive, notice kept",
+      "url": "https://webrtc.googlesource.com/src/+/refs/heads/main/rtc_base/third_party/base64",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/base64/LICENSE",
+          "source": "https://raw.githubusercontent.com/GetStream/webrtc/4655e557d1206a42899b6b03fbf017fc64c654cc/rtc_base/third_party/base64/LICENSE",
+          "sha256": "a508773ebf00f8c777a910e941e5fd0072195843e1b72a90eb8787d26d4ab1d7"
+        }
+      ]
+    },
+    {
+      "name": "sigslot",
+      "kind": "native",
+      "licence": "Public domain",
+      "url": "https://webrtc.googlesource.com/src/+/refs/heads/main/rtc_base/third_party/sigslot",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/sigslot/LICENSE",
+          "source": "https://raw.githubusercontent.com/GetStream/webrtc/4655e557d1206a42899b6b03fbf017fc64c654cc/rtc_base/third_party/sigslot/LICENSE",
+          "sha256": "905bc5ab1c66eea2669aee6cb5185488508264df6492f71ae1a6595180ff8c2b"
+        }
+      ]
+    },
+    {
+      "name": "FFT (Mark Olesen)",
+      "kind": "native",
+      "licence": "Permissive, notice kept",
+      "url": "https://webrtc.googlesource.com/src/+/refs/heads/main/modules/third_party/fft",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/fft/LICENSE",
+          "source": "https://raw.githubusercontent.com/GetStream/webrtc/4655e557d1206a42899b6b03fbf017fc64c654cc/modules/third_party/fft/LICENSE",
+          "sha256": "6fdbabd2c95c5efc6f1e46175278239afb9343120a3022ed0e0cb04267a6aeb3"
+        }
+      ]
+    },
+    {
+      "name": "G.711 (SpanDSP)",
+      "kind": "native",
+      "licence": "Public domain",
+      "url": "https://webrtc.googlesource.com/src/+/refs/heads/main/modules/third_party/g711",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/g711/LICENSE",
+          "source": "https://raw.githubusercontent.com/GetStream/webrtc/4655e557d1206a42899b6b03fbf017fc64c654cc/modules/third_party/g711/LICENSE",
+          "sha256": "b29c8f13f91feb2dab7d6655444369fa9f29c0d7121a52dab90ff97e40343a85"
+        }
+      ]
+    },
+    {
+      "name": "G.722 (SpanDSP)",
+      "kind": "native",
+      "licence": "Public domain",
+      "url": "https://webrtc.googlesource.com/src/+/refs/heads/main/modules/third_party/g722",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/g722/LICENSE",
+          "source": "https://raw.githubusercontent.com/GetStream/webrtc/4655e557d1206a42899b6b03fbf017fc64c654cc/modules/third_party/g722/LICENSE",
+          "sha256": "61862327fd00d6a4deb2c1276577782c2500f4fe103e072018fc369d8e37e876"
+        }
+      ]
+    },
+    {
+      "name": "Ooura FFT",
+      "kind": "native",
+      "licence": "Permissive, notice kept",
+      "url": "http://www.kurims.kyoto-u.ac.jp/~ooura/fft.html",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/ooura/LICENSE",
+          "source": "https://raw.githubusercontent.com/GetStream/webrtc/4655e557d1206a42899b6b03fbf017fc64c654cc/common_audio/third_party/ooura/LICENSE",
+          "sha256": "25b7731b70c77ecd5f3bb19303fbaa99be18860f81d44f71da670fdcd04829db"
+        }
+      ]
+    },
+    {
+      "name": "spl_sqrt_floor (Wilco Dijkstra)",
+      "kind": "native",
+      "licence": "Public domain",
+      "url": "https://webrtc.googlesource.com/src/+/refs/heads/main/common_audio/third_party/spl_sqrt_floor",
+      "artifact": "io.getstream:stream-webrtc-android:1.3.10",
+      "natives": ["libjingle_peerconnection_so.so"],
+      "texts": [
+        {
+          "file": "licenses/webrtc/spl_sqrt_floor/LICENSE",
+          "source": "https://raw.githubusercontent.com/GetStream/webrtc/4655e557d1206a42899b6b03fbf017fc64c654cc/common_audio/third_party/spl_sqrt_floor/LICENSE",
+          "sha256": "41d791701e3e1c1073470403de7e342442d1e6a2af72681023b13a2f45f2125c"
+        }
+      ]
+    },
+    {
+      "name": "AndroidX DataStore",
+      "kind": "native",
+      "licence": "Apache-2.0",
+      "copyright": "Copyright (C) 2022 The Android Open Source Project",
+      "url": "https://android.googlesource.com/platform/frameworks/support/+/androidx-main/datastore/datastore-core/src/androidMain/cpp",
+      "artifact": "androidx.datastore:datastore-core-android",
+      "natives": ["libdatastore_shared_counter.so"],
+      "texts": [{ "file": "LICENSE" }]
+    },
+    {
+      "name": "AndroidX Graphics Path",
+      "kind": "native",
+      "licence": "Apache-2.0",
+      "copyright": "Copyright 2006-2022 The Android Open Source Project",
+      "url": "https://android.googlesource.com/platform/frameworks/support/+/androidx-main/graphics/graphics-path/src/main/cpp",
+      "artifact": "androidx.graphics:graphics-path",
+      "natives": ["libandroidx.graphics.path.so"],
+      "texts": [{ "file": "LICENSE" }]
+    },
+    {
+      "kind": "maven",
+      "licence": "BSD-3-Clause",
+      "artifact": "androidx.datastore:datastore-preferences-external-protobuf",
+      "texts": [
+        {
+          "file": "licenses/protobuf/LICENSE",
+          "source": "https://raw.githubusercontent.com/protocolbuffers/protobuf/v28.2/LICENSE",
+          "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+        }
+      ]
+    },
+    {
+      "kind": "maven",
+      "licence": "MulanPSL-2.0",
+      "artifact": "cn.hutool:hutool-core",
+      "texts": [
+        {
+          "file": "licenses/hutool/LICENSE",
+          "source": "https://raw.githubusercontent.com/dromara/hutool/5.8.35/LICENSE",
+          "sha256": "d7136cebc1c0c2a50e02013928fc283b8d69cb805a994e21e6a8cc3983f45131"
+        }
+      ]
+    },
+    {
+      "kind": "maven",
+      "licence": "GPL-2.0-only WITH Classpath-exception-2.0",
+      "artifact": "com.android.tools:desugar_jdk_libs",
+      "texts": [
+        {
+          "file": "licenses/desugar_jdk_libs/LICENSE",
+          "source": "https://raw.githubusercontent.com/google/desugar_jdk_libs/73170c345e6a762fc6a1f0301bb15218850023ef/LICENSE",
+          "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726"
+        }
+      ]
+    },
+    {
+      "kind": "maven",
+      "licence": "BSD-3-Clause",
+      "artifact": "com.android.tools:desugar_jdk_libs_configuration",
+      "texts": []
+    },
+    {
+      "kind": "maven",
+      "licence": "MIT",
+      "artifact": "org.slf4j:slf4j-api",
+      "texts": []
+    }
+  ]
+}

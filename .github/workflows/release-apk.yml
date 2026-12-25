@@ -1,8 +1,8 @@
 name: Release APK
 
-# A tag v<versionName> on a commit of main publishes the release APK of that commit, its SHA-256 and
-# changelog.json as a GitHub release. README.md, "Release", lists the secrets, the variable and the
-# repository settings this workflow relies on.
+# A tag v<versionName> on a commit of main publishes the release APK of that commit, its SHA-256,
+# changelog.json and the source bundles of licenses/components.json as a GitHub release. README.md,
+# "Release", lists the secrets, the variable and the repository settings this workflow relies on.
 on:
   push:
     tags: ['v*']
@@ -74,6 +74,23 @@ jobs:
             echo "::error::a release for $TAG exists; it is not overwritten"
             exit 1
           fi
+      # The corresponding source of the LGPL code in the APK (libusb in UVCAndroid), which the app's
+      # licences screen names as an asset of this release: the upstream commit pinned in
+      # licenses/components.json, checked against its tree hash. It runs before the keystore and the
+      # build, so that an unreachable upstream ends the job early; tools/source-bundles.py retries a
+      # failed download as README.md, "Release", describes, which also says what to do when the
+      # upstream commit is gone for good.
+      - name: Source bundles
+        run: |
+          sh scripts/source-bundles.sh "$RUNNER_TEMP/sources" > "$RUNNER_TEMP/sources.sha256"
+          cat "$RUNNER_TEMP/sources.sha256"
+          test -s "$RUNNER_TEMP/sources.sha256"
+          {
+            echo '### Source bundles'
+            echo '```'
+            cat "$RUNNER_TEMP/sources.sha256"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Keystore
         env:
           RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
@@ -136,4 +153,5 @@ jobs:
           out="$RUNNER_TEMP/out/release"
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "RdestStream $version" \
             --notes-file "$RUNNER_TEMP/notes.md" \
-            "$out/rdeststream.apk" "$out/rdeststream.apk.sha256" "$out/changelog.json"
+            "$out/rdeststream.apk" "$out/rdeststream.apk.sha256" "$out/changelog.json" \
+            "$RUNNER_TEMP"/sources/*-source.tar.gz

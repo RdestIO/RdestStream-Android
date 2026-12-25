@@ -1,0 +1,60 @@
+RdestStream for Android
+Copyright 2026 Rdest.io
+
+This product is based on ScreenStream (https://github.com/dkrivoruchko/ScreenStream),
+licensed under the MIT License. Its licence text is in licenses/screenstream/LICENSE:
+
+  The MIT License (MIT)
+
+  Copyright (c) 2016 Dmytro Kryvoruchko
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+This product contains code from other projects:
+
+- QR Code generator library, Copyright (c) Project Nayuki, MIT License:
+  common/src/main/java/io/nayuki/qrcodegen (the licence is in each file).
+- RootEncoder, Copyright (C) 2024 pedroSG94, Apache License 2.0: the RTP
+  packetizers, the RTCP sender report, the SDP and RTSP client messages, the
+  RTSP URL parser, the media and RTP frame models, the G.711 encoder, codec
+  selection and audio effects in
+  rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal (the files with a
+  RootEncoder notice, listed in licenses/components.json).
+- ExoPlayer, Copyright (C) 2016 The Android Open Source Project, Apache License
+  2.0: isSoftwareOnlyCompat in
+  rtsp/src/main/java/info/dvkr/screenstream/rtsp/internal/EncoderUtils.kt.
+- AndroidX Activity, Copyright 2023 The Android Open Source Project, Apache
+  License 2.0: app/src/main/java/info/dvkr/screenstream/ui/enableEdgeToEdge.kt.
+- WebRTC, Copyright 2016 The WebRTC project authors, BSD 3-Clause License
+  (licenses/webrtc/webrtc/LICENSE):
+  webrtc/src/main/java/info/dvkr/screenstream/webrtc/internal/ScreenCapturerAndroid.kt.
+- Material Symbols and Material Icons by Google, Apache License 2.0: the
+  drawables that licenses/components.json lists under that name.
+- Material Design Icons by Pictogrammers, Apache License 2.0
+  (licenses/pictogrammers/Pictogrammers-Free-License.txt):
+  rtsp/src/main/res/drawable/protocol_24px.xml,
+  app/src/main/res/drawable/theme_light_dark.xml and
+  app/src/main/res/drawable/github.xml.
+- Roboto Mono, Copyright 2015 The Roboto Mono Project Authors, Apache License
+  2.0 (version 3.000; later versions are under the SIL Open Font License 1.1,
+  licenses/roboto-mono/OFL.txt): common/src/main/res/font/roboto_mono_bold.ttf.
+
+The APK also contains third-party libraries, some of them native. Their notices
+and licences are in THIRD-PARTY-NOTICES.md and, in the app, under About,
+Open-source licences.

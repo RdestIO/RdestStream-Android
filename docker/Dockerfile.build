@@ -23,6 +23,10 @@
 # Resolved dependency versions for the vulnerability scan -> out-locks/app/gradle.lockfile:
 #   docker build -f docker/Dockerfile.build --target lockfiles --output type=local,dest=out-locks .
 #
+# THIRD-PARTY-NOTICES.md and notices.json, the data of the app's licences screen -> out-notices/;
+# scripts/third-party-notices.sh runs this and copies them into place, or with --check compares:
+#   docker build -f docker/Dockerfile.build --target notices --output type=local,dest=out-notices .
+#
 # The sdk stage is the same text in Dockerfile.build, Dockerfile.lint and Dockerfile.test, so
 # BuildKit builds it once for all three (scripts/check-dockerfiles.sh). The JDK images are pinned
 # by tag and digest; Dependabot bumps both within their major version.
@@ -114,6 +118,16 @@ RUN --mount=type=cache,id=rdeststream-gradle-amd64,target=/root/.gradle \
 
 FROM scratch AS lockfiles
 COPY --from=lockfiles-run /out/ /
+
+# gradle/third-party-notices.gradle.kts resolves POM files outside the configuration cache.
+FROM sdk AS notices-run
+RUN --mount=type=cache,id=rdeststream-gradle-amd64,target=/root/.gradle \
+    ./gradlew --no-daemon -Dorg.gradle.java.installations.auto-download=false --no-configuration-cache :app:thirdPartyNotices \
+    && mkdir -p /out \
+    && cp app/build/third-party-notices/THIRD-PARTY-NOTICES.md app/build/third-party-notices/notices.json /out/
+
+FROM scratch AS notices
+COPY --from=notices-run /out/ /
 
 FROM scratch AS debug
 COPY --from=debug-build /src/app/build/outputs/apk/debug/ /debug/

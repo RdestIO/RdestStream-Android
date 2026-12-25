@@ -318,6 +318,18 @@
     <string name="app_tab_about_app_version">Version: %1$s</string>
     <string name="app_tab_about_website" translatable="false">rdest.io</string>
 
+    <string name="app_licences_title">Open-source licences</string>
+    <string name="app_licences_failed">The licences could not be read</string>
+    <string name="app_licences_open">show the licence texts</string>
+    <string name="app_licences_section_app">This app</string>
+    <string name="app_licences_section_source">Code from other projects</string>
+    <string name="app_licences_section_native">Native libraries</string>
+    <string name="app_licences_section_maven">Libraries</string>
+    <string name="app_licences_version">Version: %1$s</string>
+    <string name="app_licences_native_in">%1$s in %2$s</string>
+    <string name="app_licences_files">Files in the source code of this app: %1$s</string>
+    <string name="app_licences_source">Source code: %1$s in %2$s, attached to the release of this version: %3$s. It is %4$s at commit %5$s, with its build scripts.</string>
+
     <string name="app_update_check_now">Check for updates</string>
     <string name="app_update_checking">Checking for updates…</string>
     <string name="app_update_up_to_date">You have the latest version</string>

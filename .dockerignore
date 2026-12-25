@@ -10,6 +10,8 @@ out-test
 out-lint
 out-locks
 out-lint-baseline
+out-notices
+out-source
 build
 */build
 local.properties
@@ -17,9 +19,11 @@ local.properties
 *.keystore
 *.p12
 keystore.properties
-# Not read by the Gradle build: a change to them must not invalidate its cached layers.
+# Not read by the Gradle build: a change to them must not invalidate its cached layers. The
+# texts under licenses/ are inputs of the notices task (gradle/third-party-notices.gradle.kts).
 **/*.md
-LICENSE
+!licenses/**
+licenses/README.md
 scripts
 tools
 .trivyignore.yaml

@@ -92,13 +92,10 @@ android {
         unitTests.all { it.systemProperty("slf4j.internal.verbosity", "ERROR") }
     }
 
-    packaging {
-        resources {
-            excludes += "/META-INF/{AL2.0,LGPL2.1}"
-            excludes += "custom.config.*"
-            excludes += "DebugProbesKt.bin"
-        }
-    }
+    // No packaging excludes of this app's own: none is needed to build. AGP's default excludes still drop
+    // /META-INF/LICENSE(.txt), /META-INF/NOTICE(.txt), /LICENSE(.txt) and /NOTICE(.txt), which removes
+    // META-INF/LICENSE.txt of org.slf4j:slf4j-api and /LICENSE of desugar_jdk_libs_configuration from the APK.
+    // assets/notices.json carries both texts with those of every other component (scripts/third-party-notices.sh).
 
     lint {
         // Findings that predate the baseline pass; any new error fails lintDebug.
@@ -120,6 +117,9 @@ val checkReleaseSigning = tasks.register("checkReleaseSigning") {
         }
     }
 }
+
+// thirdPartyNotices: THIRD-PARTY-NOTICES.md and assets/notices.json (scripts/third-party-notices.sh).
+apply(from = rootProject.file("gradle/third-party-notices.gradle.kts"))
 
 // The packaging tasks, not preReleaseBuild: testReleaseUnitTest and lint of the release variant run without a key.
 tasks.matching { it.name in setOf("packageRelease", "packageReleaseBundle", "signReleaseBundle") }.configureEach {

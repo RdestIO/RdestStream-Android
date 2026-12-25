@@ -53,6 +53,14 @@ run these commands from the repository root:
 - Debug APK: `docker build -f docker/Dockerfile.build --output type=local,dest=out .`
   writes `out/debug/app-debug.apk`.
 - Release APK with a throwaway key: `sh scripts/release-rehearsal.sh`.
+- Third-party notices: `sh scripts/third-party-notices.sh --check`, a step
+  of the Unit tests job. After a change of dependencies or of `licenses/`,
+  run it without `--check` and commit `THIRD-PARTY-NOTICES.md` and
+  `app/src/main/assets/notices.json` (the licences screen). It fails when a
+  dependency's licence is not on its allow-list, when a component that is
+  not Apache-2.0 or that bundles native libraries has no entry in
+  `licenses/components.json`, and when a pinned native AAR changes version
+  ([licenses/README.md](licenses/README.md)).
 - Static checks: the `run:` steps of the job `static` in `ci.yml`, among
   them `sh scripts/check-dockerfiles.sh` (the sdk stage is the same text in
   the three Dockerfiles; change all three together).
@@ -201,8 +209,10 @@ Ask before:
 
 - adding a dependency: a library or Gradle plugin, a base image, a GitHub
   Action;
-- anything licence-relevant: `LICENSE`, copyright headers, a dependency
-  under a new licence;
+- anything licence-relevant: `LICENSE`, `NOTICE`, `TRADEMARKS.md`,
+  `licenses/` (including an entry of `components.json`), copyright headers,
+  code taken from another project, a dependency under a new licence or
+  with native libraries;
 - a new permission in an `AndroidManifest.xml`, or data the app sends that
   it did not send before;
 - any change to `applicationId`, signing, the network security

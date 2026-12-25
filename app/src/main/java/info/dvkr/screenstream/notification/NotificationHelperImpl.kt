@@ -29,7 +29,7 @@ internal class NotificationHelperImpl(context: Context) : NotificationHelper {
     private val notificationManager = context.getSystemService(NotificationManager::class.java)
     private val packageName = context.packageName
     private val packageManager = context.packageManager
-    private val largeIcon by lazy(LazyThreadSafetyMode.NONE) { AppCompatResources.getDrawable(context, R.drawable.logo)?.toBitmap() }
+    private val largeIcon by lazy(LazyThreadSafetyMode.NONE) { AppCompatResources.getDrawable(context, R.drawable.rdest_logo)?.toBitmap() }
 
     init {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

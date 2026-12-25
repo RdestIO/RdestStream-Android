@@ -56,6 +56,12 @@ than 1.2.7 predate this file.
   are removed.
 - When pairing fails with an unexpected server error, the message shows the HTTP status and the
   server's error code, as the update card does.
+- The app is open source under the Apache License 2.0. About, Open-source licences lists the app's
+  licence, the ScreenStream licence it is based on, the code, icons and font taken from other
+  projects and every library in the app, native ones included, with their licence texts, without an
+  internet connection.
+- The notifications, their status-bar icons included, and the quick-settings tile show the Rdest
+  logo instead of ScreenStream's.
 
 ## 1.14.1 (47) - 2026-12-16
 

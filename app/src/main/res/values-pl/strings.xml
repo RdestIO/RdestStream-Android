@@ -319,6 +319,18 @@
 
     <string name="app_tab_about_app_version">Wersja: %1$s</string>
 
+    <string name="app_licences_title">Licencje open source</string>
+    <string name="app_licences_failed">Nie udało się odczytać licencji</string>
+    <string name="app_licences_open">pokazać teksty licencji</string>
+    <string name="app_licences_section_app">Ta aplikacja</string>
+    <string name="app_licences_section_source">Kod z innych projektów</string>
+    <string name="app_licences_section_native">Biblioteki natywne</string>
+    <string name="app_licences_section_maven">Biblioteki</string>
+    <string name="app_licences_version">Wersja: %1$s</string>
+    <string name="app_licences_native_in">%1$s w %2$s</string>
+    <string name="app_licences_files">Pliki w kodzie źródłowym tej aplikacji: %1$s</string>
+    <string name="app_licences_source">Kod źródłowy: %1$s w %2$s, dołączonym do wydania tej wersji: %3$s. To %4$s z commita %5$s, ze skryptami budowania.</string>
+
     <string name="app_update_check_now">Sprawdź aktualizacje</string>
     <string name="app_update_checking">Sprawdzanie aktualizacji…</string>
     <string name="app_update_up_to_date">Masz najnowszą wersję</string>
